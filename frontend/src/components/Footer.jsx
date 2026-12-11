@@ -42,9 +42,6 @@ export default function Footer() {
         <div className="font-mono text-[11px] text-zinc-500">
           <span className="text-[var(--accent)]">$</span> echo "© {new Date().getFullYear()} {PROFILE.name}. crafted in dehradun."
         </div>
-        <div className="font-mono text-[11px] text-zinc-600">
-          built with react · tailwind · self-belief
-        </div>
       </div>
     </footer>
   );
