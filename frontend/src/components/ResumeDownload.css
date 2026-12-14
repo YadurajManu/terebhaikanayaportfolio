@@ -1,0 +1,76 @@
+.resume-download {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+  transition: background-color 180ms, border-color 180ms, transform 150ms;
+}
+
+.resume-download:is(:hover, :focus-visible, [data-started="true"]) {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+}
+
+.resume-download:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.resume-download svg { color: var(--accent); }
+
+.resume-download .resume-check {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.resume-download[data-started="true"] .resume-check {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 260ms 220ms ease-out;
+}
+
+.resume-download[data-started="true"] :is(.resume-arrow, .resume-tray),
+.resume-download[data-started="true"] span > :first-child,
+.resume-download[data-started="false"] span > :last-child {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .resume-download:active { transform: scale(.97); }
+  .resume-download span > span { transition: opacity 160ms; }
+
+  .resume-download[data-started="false"]:is(:hover, :focus-visible) .resume-arrow {
+    animation: resume-dip 440ms ease-out;
+  }
+
+  .resume-download[data-started="true"] .resume-arrow {
+    animation: resume-land 200ms ease-in both;
+  }
+
+  .resume-download[data-started="true"] .resume-tray {
+    transition: opacity 100ms 130ms;
+  }
+
+  .resume-download[data-started="true"]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--accent);
+    animation: resume-sweep 620ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+}
+
+@keyframes resume-dip {
+  40% { transform: translateY(3px); }
+  75% { transform: translateY(-1px); }
+}
+
+@keyframes resume-land {
+  from { opacity: 1; transform: translateY(-2px); }
+  65% { opacity: 1; }
+  to { opacity: 0; transform: translateY(7px); }
+}
+
+@keyframes resume-sweep {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}

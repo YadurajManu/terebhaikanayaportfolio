@@ -1,6 +1,7 @@
 import { ArrowDownRight, Github, Linkedin, MapPin } from "lucide-react";
 import { PROFILE } from "../data/portfolio";
 import LiveTerminal from "./LiveTerminal";
+import ResumeDownload from "./ResumeDownload";
 
 import { useTheme } from "../contexts/ThemeContext";
 
@@ -67,7 +68,7 @@ export default function Hero({ onPlayIntro, ready = true }) {
               <a
                 data-testid="hero-cta-work"
                 href="#projects"
-                className="group inline-flex items-center gap-2 bg-white text-black h-11 px-5 rounded-full font-medium text-sm hover:bg-zinc-200 transition-colors"
+                className="group inline-flex items-center gap-2 bg-white text-black h-11 px-4 sm:px-5 rounded-full font-medium text-sm hover:bg-zinc-200 transition-colors"
               >
                 view projects
                 <ArrowDownRight
@@ -76,13 +77,7 @@ export default function Hero({ onPlayIntro, ready = true }) {
                 />
               </a>
 
-              <a
-                data-testid="hero-cta-resume"
-                href="/Resume_Web.pdf"
-                className="inline-flex items-center gap-2 bg-transparent text-zinc-300 border border-white/15 h-11 px-5 rounded-full font-mono text-sm hover:text-white hover:border-white/30 transition-colors"
-              >
-                download resume
-              </a>
+              <ResumeDownload />
 
               <a href={`mailto:${PROFILE.email}?subject=Software%20engineering%20opportunity`} className="inline-flex items-center h-11 px-5 rounded-full border border-white/15 text-sm text-zinc-200 hover:border-white/40">contact me</a>
 
