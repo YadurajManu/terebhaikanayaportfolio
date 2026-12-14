@@ -59,6 +59,15 @@
   ],
   "headers": [
     {
+      "source": "/Resume_Web.pdf",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"Yaduraj_Singh_Resume.pdf\""
+        }
+      ]
+    },
+    {
       "source": "/static/(.*)",
       "headers": [
         {
