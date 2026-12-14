@@ -1,8 +1,12 @@
-# Fleet OS: self-hosted container orchestration across ARM and x86
+# Fleet OS for ARM and x86 container deployment
 
-By [Yaduraj Singh](/about).
+By [Yaduraj Singh](/about)
 
 A self-hosted deployment platform for Linux containers across hardware you already own. Deploy from the CLI or GitHub, build on opted-in machines, and serve apps from behind NAT.
+
+## How does Fleet OS deploy containers behind NAT?
+
+Each worker opens an outbound connection to the control plane. The ingress service uses that connection to route requests to the worker. The worker needs no forwarded ports, but the ingress, registry and control plane must be reachable.
 
 ## Problem
 
@@ -74,8 +78,10 @@ Go, TypeScript, Fastify, Drizzle ORM, PostgreSQL, Redis, Docker BuildKit / Build
 
 ## Links
 
-[Project website](https://fleet.plastikworld.xyz)
+[Open Fleet OS](https://fleet.plastikworld.xyz)
 
-[Source profile or repository](https://github.com/YadurajManu/fleet-os)
+[Fleet OS source code on GitHub](https://github.com/YadurajManu/fleet-os)
+
+Related case study — [MuhDikhai WebRTC signaling server with Node.js](/projects/muhdikhai)
 
 [All projects](/projects) · [Contact Yaduraj Singh](/contact)

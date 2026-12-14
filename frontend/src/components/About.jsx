@@ -28,10 +28,9 @@ export default function About() {
               </span>
             </p>
             <p className="mt-6 text-zinc-400 leading-relaxed">
-              {PROFILE.education}. I study at Gautam Buddha University and build
-              across web, infrastructure and embedded systems. I’m looking to
-              contribute to an engineering team and learn through code reviews,
-              collaboration and real product work.
+              {PROFILE.education}. I’m looking for software engineering
+              internships and junior roles in full-stack development and infrastructure.{" "}
+              <a href="/about" className="underline hover:text-white">Education, internship and research</a>
             </p>
           </Reveal>
 

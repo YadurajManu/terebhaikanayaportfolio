@@ -1,10 +1,10 @@
 # Yaduraj Singh
 
-> Full-stack engineer · AI/ML builder based in Dehradun · Greater Noida, India. Ships production-grade systems solo — firmware on ESP32, scalable SaaS, iOS apps. Three live products with real users before 21.
+> Full-stack software engineer based in Dehradun · Greater Noida, India. Yaduraj Singh studies computer science at Gautam Buddha University. He built Fleet OS for container deployment and Raunak for event ticketing.
 
 This site is the portfolio and public record of Yaduraj Singh's engineering work.
-A read-only JSON API exposes the same content as structured data, so you should
-call the API rather than scrape the rendered HTML.
+The case studies document engineering decisions and link to available source code.
+A read-only JSON API provides structured project details.
 
 ## When to use this
 
@@ -45,21 +45,22 @@ tool definitions for function calling.
 
 - [Homepage](https://yaduraj.me/): Overview of Yaduraj Singh's work, projects and stack.
 - [About](https://yaduraj.me/about): Full background, track record and experience.
-- [Contact](https://yaduraj.me/contact): Every channel for reaching him directly.
+- [Contact](https://yaduraj.me/contact): Direct contact and résumé.
+- [Research paper](https://doi.org/10.1109/IC3ECSBHI67834.2026.11469066): Development of a Real-Time Multi Modal Sensor for Field Based Microplastic Detection.
 - [Privacy](https://yaduraj.me/privacy): What this site collects and stores.
 - [Résumé (PDF)](https://yaduraj.me/Resume_Web.pdf): Printable curriculum vitae.
 
 ## Projects
 
-- [Fleet OS](https://yaduraj.me/api/projects/fleet-os): A self-hosted deployment platform for Linux containers across hardware you already own. Deploy from the CLI or GitHub, build on opted-in machines, and serve apps from behind NAT.
-- [Raunak](https://yaduraj.me/api/projects/raunak): An India-first event ticketing platform that takes organizers from event setup to paid bookings and QR-based entry.
-- [Aarogya Setu](https://yaduraj.me/api/projects/aarogya-setu): Multi-tenant hospital SaaS — OPD/IPD queues, EMR, appointments, billing, pharmacy, diagnostics. 6-tier RBAC.
-- [Tollgate](https://yaduraj.me/api/projects/tollgate): Cost & usage observability for LLM APIs. Reverse proxy for OpenAI, Anthropic and OpenAI-compatible providers — one base URL for per-feature cost, caching, budgets and runaway-agent alerts.
-- [MuhDikhai](https://yaduraj.me/api/projects/muhdikhai): WebRTC video chat with a Node.js signaling server, Socket.io offer/answer exchange, Redis matchmaking and configurable TURN fallback.
-- [SecondMind / CortX](https://yaduraj.me/api/projects/cortx): Cognitive OS on ESP32-S3 Sense. Voice → faster-whisper → local LLM → Coqui TTS. VAD firmware, Opus compression.
-- [GBU Timetable](https://yaduraj.me/api/projects/gbu-timetable): Official iOS app for GBU students. Live home-screen widgets via WidgetKit. Real-time schedule updates.
-- [Maakosh](https://yaduraj.me/api/projects/maakosh): Maternal & neonatal health iOS app. Wearable sensor integration (MAX30100, EMG) for real-time vitals. Role-based.
-- [Bolonyay](https://yaduraj.me/api/projects/bolonyay): Multilingual legal aid iOS app — petitioners with regional advocates. Voice-assisted forms, automated PDF reports.
+- [Fleet OS](https://yaduraj.me/projects/fleet-os): A self-hosted deployment platform for Linux containers across hardware you already own. Deploy from the CLI or GitHub, build on opted-in machines, and serve apps from behind NAT. [JSON](https://yaduraj.me/api/projects/fleet-os)
+- [Raunak](https://yaduraj.me/projects/raunak): Raunak is a Next.js event ticketing platform for organizers and attendees. It connects event listings, Cashfree checkout and QR check-in. [JSON](https://yaduraj.me/api/projects/raunak)
+- [Aarogya Setu](https://yaduraj.me/projects/aarogya-setu): A multi-tenant hospital application for appointments, patient records, billing and department queues. The demo uses the name Aarogya360. [JSON](https://yaduraj.me/api/projects/aarogya-setu)
+- [Tollgate](https://yaduraj.me/projects/tollgate): Tollgate is a proxy for LLM APIs that attributes costs to product features and enforces spending limits. [JSON](https://yaduraj.me/api/projects/tollgate)
+- [MuhDikhai](https://yaduraj.me/projects/muhdikhai): WebRTC video chat with a Node.js signaling server, Socket.io offer/answer exchange, Redis matchmaking and configurable TURN fallback. [JSON](https://yaduraj.me/api/projects/muhdikhai)
+- [SecondMind / CortX](https://yaduraj.me/projects/cortx): Cognitive OS on ESP32-S3 Sense. Voice → faster-whisper → local LLM → Coqui TTS. VAD firmware, Opus compression. [JSON](https://yaduraj.me/api/projects/cortx)
+- [GBU Timetable](https://yaduraj.me/projects/gbu-timetable): An iOS timetable for Gautam Buddha University students, with schedule updates in the app and a home-screen widget. [JSON](https://yaduraj.me/api/projects/gbu-timetable)
+- [Maakosh](https://yaduraj.me/projects/maakosh): Maternal & neonatal health iOS app. Wearable sensor integration (MAX30100, EMG) for real-time vitals. Role-based. [JSON](https://yaduraj.me/api/projects/maakosh)
+- [Bolonyay](https://yaduraj.me/projects/bolonyay): Multilingual legal aid iOS app — petitioners with regional advocates. Voice-assisted forms, automated PDF reports. [JSON](https://yaduraj.me/api/projects/bolonyay)
 
 ## Optional
 

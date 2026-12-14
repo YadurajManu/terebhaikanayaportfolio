@@ -36,7 +36,9 @@ export default function Projects({ onOpenProject }) {
 
         <Reveal delay={80}>
           <p className="mt-6 max-w-2xl text-zinc-400">
-            Start with <a href={`/projects/${NOW_BUILDING.id}`} className="underline hover:text-white">{NOW_BUILDING.name}</a> for infrastructure, Raunak for event tech, and MuhDikhai for real-time systems. <a href="/projects" className="underline hover:text-white">Browse all case studies</a>.
+            Start with <a href={`/projects/${NOW_BUILDING.id}`} className="underline hover:text-white">{NOW_BUILDING.name}</a> for infrastructure,{" "}
+            <a href="/projects/raunak" className="underline hover:text-white">Raunak</a> for event ticketing, and{" "}
+            <a href="/projects/muhdikhai" className="underline hover:text-white">MuhDikhai</a> for WebRTC signaling. <a href="/projects" className="underline hover:text-white">Browse all case studies</a>.
           </p>
         </Reveal>
 

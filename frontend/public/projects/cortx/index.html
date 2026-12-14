@@ -4,20 +4,20 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#050505" />
-<title>SecondMind / CortX — Yaduraj Singh</title>
-<meta name="description" content="Cognitive OS on ESP32-S3 Sense. Voice → faster-whisper → local LLM → Coqui TTS. VAD firmware, Opus compression." />
+<title>CortX local voice assistant on ESP32-S3 | Yaduraj Singh</title>
+<meta name="description" content="Follow speech from an ESP32-S3 microphone through FastAPI, faster-whisper, a local language model and Coqui text-to-speech in CortX." />
 <link rel="canonical" href="https://yaduraj.me/projects/cortx" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="alternate" type="text/markdown" href="https://yaduraj.me/md/projects/cortx.md" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://yaduraj.me/projects/cortx" />
-<meta property="og:title" content="SecondMind / CortX — Yaduraj Singh" />
-<meta property="og:description" content="Cognitive OS on ESP32-S3 Sense. Voice → faster-whisper → local LLM → Coqui TTS. VAD firmware, Opus compression." />
+<meta property="og:title" content="CortX local voice assistant on ESP32-S3 | Yaduraj Singh" />
+<meta property="og:description" content="Follow speech from an ESP32-S3 microphone through FastAPI, faster-whisper, a local language model and Coqui text-to-speech in CortX." />
 <meta property="og:image" content="https://yaduraj.me/og.png" />
-<meta name="twitter:title" content="SecondMind / CortX — Yaduraj Singh" />
-<meta name="twitter:description" content="Cognitive OS on ESP32-S3 Sense. Voice → faster-whisper → local LLM → Coqui TTS. VAD firmware, Opus compression." />
+<meta name="twitter:title" content="CortX local voice assistant on ESP32-S3 | Yaduraj Singh" />
+<meta name="twitter:description" content="Follow speech from an ESP32-S3 microphone through FastAPI, faster-whisper, a local language model and Coqui text-to-speech in CortX." />
 <meta name="twitter:image" content="https://yaduraj.me/og.png" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://yaduraj.me/projects/cortx#webpage","url":"https://yaduraj.me/projects/cortx","name":"SecondMind / CortX — Yaduraj Singh","about":{"@id":"https://yaduraj.me/#person"},"isPartOf":{"@id":"https://yaduraj.me/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://yaduraj.me/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://yaduraj.me/projects"},{"@type":"ListItem","position":3,"name":"SecondMind / CortX — Yaduraj Singh","item":"https://yaduraj.me/projects/cortx"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://yaduraj.me/projects/cortx#webpage","url":"https://yaduraj.me/projects/cortx","name":"CortX local voice assistant on ESP32-S3 | Yaduraj Singh","description":"Follow speech from an ESP32-S3 microphone through FastAPI, faster-whisper, a local language model and Coqui text-to-speech in CortX.","isPartOf":{"@id":"https://yaduraj.me/#website"},"mainEntity":{"@type":"CreativeWork","@id":"https://yaduraj.me/projects/cortx#case-study","name":"CortX local voice assistant on ESP32-S3","description":"Follow speech from an ESP32-S3 microphone through FastAPI, faster-whisper, a local language model and Coqui text-to-speech in CortX.","url":"https://yaduraj.me/projects/cortx","genre":"Engineering case study","author":{"@id":"https://yaduraj.me/#person"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://yaduraj.me/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://yaduraj.me/projects"},{"@type":"ListItem","position":3,"name":"SecondMind / CortX","item":"https://yaduraj.me/projects/cortx"}]},{"@type":"Person","@id":"https://yaduraj.me/#person","name":"Yaduraj Singh","url":"https://yaduraj.me/","sameAs":["https://github.com/YadurajManu","https://www.linkedin.com/in/yadurajenc"]}]}</script>
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="preload" href="/fonts/jetbrains-mono-latin.1e06740a.woff2" as="font" type="font/woff2" crossorigin />
@@ -57,19 +57,21 @@ footer a{color:var(--text-3)}
 <div class="wrap">
 <header><nav aria-label="Main navigation"><a href="/">home</a><a href="/about">about</a><a href="/projects">projects</a><a href="/docs">docs</a><a href="/contact">contact</a><a href="/privacy">privacy</a></nav></header>
 <main>
-<h1>SecondMind / CortX</h1>
-<p>By <a href="/about">Yaduraj Singh</a>.</p>
+<h1>CortX local voice assistant on ESP32-S3</h1>
+<p>By <a href="/about">Yaduraj Singh</a></p>
 <p>Cognitive OS on ESP32-S3 Sense. Voice → faster-whisper → local LLM → Coqui TTS. VAD firmware, Opus compression.</p>
+<h2>Where does the voice model run?</h2>
+<p>The ESP32-S3 captures speech and sends compressed audio to a FastAPI backend. The backend runs transcription, calls a locally hosted language model and synthesizes the reply. A Flutter app provides the controls.</p>
 <h2>Problem</h2>
 <p>Wanted a wearable cognitive assistant that runs locally — no cloud round-trip per query. Two-person team, 36-hour hackathon.</p>
 <h2>Engineering approach</h2>
 <ul><li>ESP32-S3 firmware: VAD detection, I2S mic, Opus encoding.</li><li>FastAPI backend pipes audio → faster-whisper → LM Studio LLM → Coqui TTS.</li><li>Neo4j stores conversation graph; Qdrant for semantic memory.</li><li>Flutter app as control surface.</li></ul>
 <h2>Technical decisions</h2>
-<ul><li>Local LLM over OpenAI — privacy + cost.</li><li>Opus over WAV — 10x bandwidth reduction over BLE.</li></ul>
+<ul><li>Local LLM over OpenAI — privacy + cost.</li><li>Used Opus audio compression to reduce the bandwidth needed for BLE transfers.</li></ul>
 <h2>Technology stack</h2>
 <p>ESP32-S3, FastAPI, Flutter, Neo4j, Qdrant</p>
 <h2>Links</h2>
-<p><a href="https://cortx.yaduraj.me">Project website</a></p>
+<p>Related case study — <a href="/projects/tollgate">Tollgate for tracking LLM API costs by feature</a></p>
 <p><a href="/projects">All projects</a> · <a href="/contact">Contact Yaduraj Singh</a></p>
 </main>
 <footer>

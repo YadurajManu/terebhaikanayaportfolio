@@ -4,20 +4,20 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#050505" />
-<title>Fleet OS: self-hosted container orchestration across ARM and x86 — Yaduraj Singh</title>
-<meta name="description" content="How Fleet OS deploys Linux containers across ARM and x86 machines using outbound Go agents, delegated BuildKit jobs and health-gated rollouts." />
+<title>Fleet OS for ARM and x86 container deployment | Yaduraj Singh</title>
+<meta name="description" content="How Yaduraj Singh built Fleet OS to deploy Docker containers behind NAT with outbound Go agents, BuildKit and health checks." />
 <link rel="canonical" href="https://yaduraj.me/projects/fleet-os" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="alternate" type="text/markdown" href="https://yaduraj.me/md/projects/fleet-os.md" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://yaduraj.me/projects/fleet-os" />
-<meta property="og:title" content="Fleet OS: self-hosted container orchestration across ARM and x86 — Yaduraj Singh" />
-<meta property="og:description" content="How Fleet OS deploys Linux containers across ARM and x86 machines using outbound Go agents, delegated BuildKit jobs and health-gated rollouts." />
+<meta property="og:title" content="Fleet OS for ARM and x86 container deployment | Yaduraj Singh" />
+<meta property="og:description" content="How Yaduraj Singh built Fleet OS to deploy Docker containers behind NAT with outbound Go agents, BuildKit and health checks." />
 <meta property="og:image" content="https://yaduraj.me/og.png" />
-<meta name="twitter:title" content="Fleet OS: self-hosted container orchestration across ARM and x86 — Yaduraj Singh" />
-<meta name="twitter:description" content="How Fleet OS deploys Linux containers across ARM and x86 machines using outbound Go agents, delegated BuildKit jobs and health-gated rollouts." />
+<meta name="twitter:title" content="Fleet OS for ARM and x86 container deployment | Yaduraj Singh" />
+<meta name="twitter:description" content="How Yaduraj Singh built Fleet OS to deploy Docker containers behind NAT with outbound Go agents, BuildKit and health checks." />
 <meta name="twitter:image" content="https://yaduraj.me/og.png" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://yaduraj.me/projects/fleet-os#webpage","url":"https://yaduraj.me/projects/fleet-os","name":"Fleet OS: self-hosted container orchestration across ARM and x86 — Yaduraj Singh","about":{"@id":"https://yaduraj.me/#person"},"isPartOf":{"@id":"https://yaduraj.me/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://yaduraj.me/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://yaduraj.me/projects"},{"@type":"ListItem","position":3,"name":"Fleet OS: self-hosted container orchestration across ARM and x86 — Yaduraj Singh","item":"https://yaduraj.me/projects/fleet-os"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://yaduraj.me/projects/fleet-os#webpage","url":"https://yaduraj.me/projects/fleet-os","name":"Fleet OS for ARM and x86 container deployment | Yaduraj Singh","description":"How Yaduraj Singh built Fleet OS to deploy Docker containers behind NAT with outbound Go agents, BuildKit and health checks.","isPartOf":{"@id":"https://yaduraj.me/#website"},"mainEntity":{"@type":"CreativeWork","@id":"https://yaduraj.me/projects/fleet-os#case-study","name":"Fleet OS for ARM and x86 container deployment","description":"How Yaduraj Singh built Fleet OS to deploy Docker containers behind NAT with outbound Go agents, BuildKit and health checks.","url":"https://yaduraj.me/projects/fleet-os","genre":"Engineering case study","author":{"@id":"https://yaduraj.me/#person"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://yaduraj.me/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://yaduraj.me/projects"},{"@type":"ListItem","position":3,"name":"Fleet OS","item":"https://yaduraj.me/projects/fleet-os"}]},{"@type":"Person","@id":"https://yaduraj.me/#person","name":"Yaduraj Singh","url":"https://yaduraj.me/","sameAs":["https://github.com/YadurajManu","https://www.linkedin.com/in/yadurajenc"]}]}</script>
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="preload" href="/fonts/jetbrains-mono-latin.1e06740a.woff2" as="font" type="font/woff2" crossorigin />
@@ -65,7 +65,7 @@ footer a{color:var(--text-3)}
     <a class="study-back" href="/projects">← All projects</a>
     <h1 id="fleet-title">Fleet OS</h1>
     <p class="study-lead">Deploy Linux containers on the hardware you already own.</p>
-    <p>Build on opted-in nodes, route apps from behind NAT, and see why each deployment landed where it did.</p>
+    <p>Built by <a href="/about">Yaduraj Singh</a> for ARM and x86 machines.</p>
     <div class="hero-actions">
       <a class="action action-primary" href="#demo">Watch the 2-minute demo</a>
       <a class="action" href="#placement">Explore a deployment</a>
@@ -195,6 +195,8 @@ footer a{color:var(--text-3)}
   </div>
 </section>
 <article class="study-notes">
+  <h2>How does Fleet OS deploy containers behind NAT?</h2>
+  <p>Each worker opens an outbound connection to the control plane. The ingress service uses that connection to route requests to the worker. The worker needs no forwarded ports, but the ingress, registry and control plane must be reachable.</p>
 <h2>Problem</h2>
 <p>A Raspberry Pi, an old laptop and a VPS can each run containers, but they have different CPU architectures, capacity and uptime. A home or campus router can also block inbound access. I built Fleet OS to give those machines one deployment workflow while keeping placement decisions and failure behavior visible.</p>
 <h2>Engineering approach</h2>
@@ -224,8 +226,9 @@ footer a{color:var(--text-3)}
 <h2>Technology stack</h2>
 <p>Go, TypeScript, Fastify, Drizzle ORM, PostgreSQL, Redis, Docker BuildKit / Buildx, React, Vite, Caddy</p>
 <h2>Links</h2>
-<p><a href="https://fleet.plastikworld.xyz">Project website</a></p>
-<p><a href="https://github.com/YadurajManu/fleet-os">Source profile or repository</a></p>
+<p><a href="https://fleet.plastikworld.xyz">Open Fleet OS</a></p>
+<p><a href="https://github.com/YadurajManu/fleet-os">Fleet OS source code on GitHub</a></p>
+<p>Related case study — <a href="/projects/muhdikhai">MuhDikhai WebRTC signaling server with Node.js</a></p>
 <p><a href="/projects">All projects</a> · <a href="/contact">Contact Yaduraj Singh</a></p>
 </article>
 </main>

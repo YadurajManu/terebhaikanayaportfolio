@@ -20,7 +20,7 @@ const data = require("../src/data/portfolio-content.cjs");
 
 const BUILD = path.join(__dirname, "..", "build");
 const ORIGIN = "https://yaduraj.me";
-const { PROFILE, STATS, ABOUT_POINTS, EXPERIENCE, PROJECTS, STACK, NOW_BUILDING } = data;
+const { PROFILE, RESEARCH, STATS, ABOUT_POINTS, EXPERIENCE, PROJECTS, STACK, NOW_BUILDING } = data;
 
 const e = escapeHtml;
 
@@ -33,14 +33,15 @@ function homepageMarkup() {
   return `<main id="prerender" style="${SHELL_STYLE}">
 <h1 style="color:#F5F5F5;font-size:2.5rem;letter-spacing:-0.04em;line-height:1.1;margin:0 0 1rem">${e(
     PROFILE.name
-  )} — ${e(PROFILE.role)}</h1>
+  )}</h1>
 <p style="font-size:1.1rem;color:#F5F5F5">${e(PROFILE.tagline)}</p>
 <p>${e(PROFILE.education)}</p>
-<p>${e(PROFILE.availability)}. ${e(PROFILE.intro)}</p>
+<p>${e(PROFILE.availability)} · ${e(PROFILE.location)}</p>
 <p><a href="/projects">View projects</a> · <a href="/Resume_Web.pdf" download="Yaduraj_Singh_Resume.pdf">Download résumé</a> · <a href="mailto:${e(PROFILE.email)}">Contact me</a></p>
-<p>${e(PROFILE.name)} is a ${PROFILE.age}-year-old ${e(
-    PROFILE.role.toLowerCase()
-  )} based in ${e(PROFILE.location)}. He designs, builds and operates production software end to end — from firmware running on microcontrollers through to multi-tenant SaaS platforms with real users — and runs the infrastructure underneath it himself.</p>
+<h2>Research and publication</h2>
+<h3><a href="${e(RESEARCH.url)}">${e(RESEARCH.title)}</a></h3>
+<p>${e(RESEARCH.contribution)}</p>
+<p><a href="https://doi.org/${e(RESEARCH.doi)}">DOI ${e(RESEARCH.doi)}</a></p>
 
 <h2>Highlights</h2>
 <ul>${ABOUT_POINTS.map((p) => `<li>${e(p)}</li>`).join("")}</ul>

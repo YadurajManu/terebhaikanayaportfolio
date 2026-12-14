@@ -1,4 +1,6 @@
-# Projects by Yaduraj Singh
+# Software engineering projects by Yaduraj Singh
+
+Start with [Fleet OS](/projects/fleet-os) for container deployment, [Raunak](/projects/raunak) for payment workflows or [MuhDikhai](/projects/muhdikhai) for WebRTC signaling.
 
 ## [Fleet OS](/projects/fleet-os)
 
@@ -8,19 +10,19 @@ Technologies: Go, TypeScript, Fastify, Drizzle ORM, PostgreSQL, Redis, Docker Bu
 
 ## [Raunak](/projects/raunak)
 
-An India-first event ticketing platform that takes organizers from event setup to paid bookings and QR-based entry.
+Raunak is a Next.js event ticketing platform for organizers and attendees. It connects event listings, Cashfree checkout and QR check-in.
 
 Technologies: Next.js 16, TypeScript, PostgreSQL, Prisma, Cashfree
 
 ## [Aarogya Setu](/projects/aarogya-setu)
 
-Multi-tenant hospital SaaS — OPD/IPD queues, EMR, appointments, billing, pharmacy, diagnostics. 6-tier RBAC.
+A multi-tenant hospital application for appointments, patient records, billing and department queues. The demo uses the name Aarogya360.
 
 Technologies: Next.js 14, TypeScript, Prisma, PostgreSQL, Redis, Docker
 
 ## [Tollgate](/projects/tollgate)
 
-Cost & usage observability for LLM APIs. Reverse proxy for OpenAI, Anthropic and OpenAI-compatible providers — one base URL for per-feature cost, caching, budgets and runaway-agent alerts.
+Tollgate is a proxy for LLM APIs that attributes costs to product features and enforces spending limits.
 
 Technologies: OpenAI API, Anthropic API, OpenRouter, Vercel
 
@@ -38,7 +40,7 @@ Technologies: ESP32-S3, FastAPI, Flutter, Neo4j, Qdrant
 
 ## [GBU Timetable](/projects/gbu-timetable)
 
-Official iOS app for GBU students. Live home-screen widgets via WidgetKit. Real-time schedule updates.
+An iOS timetable for Gautam Buddha University students, with schedule updates in the app and a home-screen widget.
 
 Technologies: SwiftUI, Combine, WidgetKit
 

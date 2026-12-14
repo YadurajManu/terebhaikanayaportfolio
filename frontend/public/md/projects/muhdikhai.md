@@ -1,8 +1,12 @@
-# MuhDikhai: WebRTC signaling server with Node.js
+# MuhDikhai WebRTC signaling server with Node.js
 
-By [Yaduraj Singh](/about).
+By [Yaduraj Singh](/about)
 
 WebRTC video chat with a Node.js signaling server, Socket.io offer/answer exchange, Redis matchmaking and configurable TURN fallback.
+
+## What does the Node.js signaling server do?
+
+MuhDikhai uses an atomic Redis Lua operation to match a user or add them to the queue. Node.js relays offers, answers and ICE candidates through Socket.IO. WebRTC carries the media directly or via TURN when a relay is configured.
 
 ## Problem
 
@@ -75,8 +79,8 @@ The browser records disconnected and failed peer states. Socket reconnection and
 
 The signaling and matchmaking implementation was reviewed at source revision 8ae5018 on October 7, 2026. Pairing latency requires a separate benchmark across devices and network conditions.
 
-- [Browser WebRTC hook: offer, answer, ICE and TURN configuration](https://github.com/YaduEnc/MuhDikhai/blob/8ae5018cfd9c2216d6ed596fa18214d3c515ae01/web-next/src/hooks/useWebRTC.js)
-- [Node.js signaling, Redis matching and disconnect cleanup](https://github.com/YaduEnc/MuhDikhai/blob/8ae5018cfd9c2216d6ed596fa18214d3c515ae01/PlasticWorld/src/config/socket.ts)
+- [Browser WebRTC hook: offer, answer, ICE and TURN configuration](https://github.com/YadurajManu/MuhDikhai/blob/8ae5018cfd9c2216d6ed596fa18214d3c515ae01/web-next/src/hooks/useWebRTC.js)
+- [Node.js signaling, Redis matching and disconnect cleanup](https://github.com/YadurajManu/MuhDikhai/blob/8ae5018cfd9c2216d6ed596fa18214d3c515ae01/PlasticWorld/src/config/socket.ts)
 
 ## Technology stack
 
@@ -84,8 +88,8 @@ Node.js, TypeScript, WebRTC, Socket.io, Redis, PostgreSQL
 
 ## Links
 
-[Project website](https://batchit.yaduraj.me)
+[MuhDikhai source code on GitHub](https://github.com/YadurajManu/MuhDikhai)
 
-[Source profile or repository](https://github.com/YaduEnc/MuhDikhai)
+Related case study — [Fleet OS for ARM and x86 container deployment](/projects/fleet-os)
 
 [All projects](/projects) · [Contact Yaduraj Singh](/contact)

@@ -18,19 +18,31 @@ const data = require("../src/data/portfolio-content.cjs");
 
 const PUBLIC = path.join(__dirname, "..", "public");
 const ORIGIN = "https://yaduraj.me";
-const { PROFILE, PROJECTS, STACK, EXPERIENCE, NOW_BUILDING, ABOUT_POINTS, STATS } = data;
+const { PROFILE, RESEARCH, PROJECTS, STACK, EXPERIENCE, NOW_BUILDING, ABOUT_POINTS, STATS } = data;
 
 /* ── page content ─────────────────────────────────────────────────────── */
 
+const research = `## Research and publication
+
+[${RESEARCH.title}](${RESEARCH.url})
+
+${RESEARCH.contribution}
+
+[DOI ${RESEARCH.doi}](https://doi.org/${RESEARCH.doi})`;
+
 const about = `# About Yaduraj Singh
 
-${PROFILE.name} is a ${PROFILE.age}-year-old ${PROFILE.role.toLowerCase()} based in ${PROFILE.location}. He builds and operates production software end to end — from firmware running on microcontrollers to multi-tenant SaaS platforms serving real users — and runs the infrastructure underneath it himself.
+${PROFILE.tagline}
+
+${PROFILE.availability}. [Download Yaduraj Singh's résumé (PDF)](/Resume_Web.pdf) or [get in touch](/contact).
 
 ## Education
 
 ${PROFILE.education}.
 
-## What that means in practice
+${research}
+
+## Engineering highlights
 
 ${ABOUT_POINTS.map((p) => `- ${p}`).join("\n")}
 
@@ -50,16 +62,18 @@ ${EXPERIENCE.map(
 
 ## Selected work
 
-${PROJECTS.map((p) => `- **${p.name}** — ${p.blurb} _(${p.stack.join(", ")})_`).join("\n")}
+${PROJECTS.map((p) => `- [${p.name}](/projects/${p.id}) — ${p.blurb}`).join("\n")}
 
 ## Get in touch
 
-Email [${PROFILE.email}](mailto:${PROFILE.email}), or see the [contact page](/contact) for every channel. Machine-readable versions of everything on this page are available from the [public API](/docs).
+Email [${PROFILE.email}](mailto:${PROFILE.email}), or see the [contact page](/contact) for every channel. See the [portfolio API](/docs) for structured project details.
 `;
 
 const contact = `# Contact Yaduraj Singh
 
-The fastest way to reach ${PROFILE.name} is email. Every channel below is monitored by him directly — there is no agency, assistant or shared inbox in between.
+Email [${PROFILE.email}](mailto:${PROFILE.email}) about software engineering internships, junior roles or collaborations. Yaduraj Singh is based in Dehradun and Greater Noida, India.
+
+[Download Yaduraj Singh's résumé (PDF)](/Resume_Web.pdf) · [Read the engineering case studies](/projects) · [Education and research](/about)
 
 ## Direct channels
 
@@ -71,12 +85,6 @@ The fastest way to reach ${PROFILE.name} is email. Every channel below is monito
 | LinkedIn | [${PROFILE.linkedin}](${PROFILE.linkedin}) |
 | Portfolio | [${ORIGIN}](${ORIGIN}) |
 
-## Location and availability
-
-Based in ${PROFILE.location}. ${PROFILE.availability}. ${PROFILE.intro}
-
-${PROFILE.education}.
-
 ## What to get in touch about
 
 - Building a production web or mobile product from scratch
@@ -87,7 +95,7 @@ ${PROFILE.education}.
 
 ## For automated agents
 
-A structured version of these contact details is available as JSON at [\`/api/profile\`](${ORIGIN}/api/profile) under the \`links\` key. Prefer that endpoint over scraping this page. Résumé: [${ORIGIN}/Resume_Web.pdf](${ORIGIN}/Resume_Web.pdf).
+A structured version of these contact details is available as JSON at [\`/api/profile\`](${ORIGIN}/api/profile) under the \`links\` key. Prefer that endpoint over scraping this page.
 `;
 
 const privacy = `# Privacy
@@ -188,15 +196,15 @@ The OpenAPI document is 3.1.0, and every operation has a unique \`operationId\`,
 
 /* ── homepage markdown (the Accept: text/markdown variant of /) ────────── */
 
-const home = `# ${PROFILE.name} — ${PROFILE.role}
+const home = `# ${PROFILE.name}
 
-> ${PROFILE.tagline}
+${PROFILE.tagline}
 
-${PROFILE.availability}. ${PROFILE.intro}
+${PROFILE.education}. ${PROFILE.availability}.
 
-${PROFILE.education}.
+[About Yaduraj](/about) · [Browse projects](/projects) · [Download résumé (PDF)](/Resume_Web.pdf) · [Contact](/contact)
 
-${PROFILE.name} is a ${PROFILE.age}-year-old ${PROFILE.role.toLowerCase()} based in ${PROFILE.location}.
+${research}
 
 ## Highlights
 
@@ -215,7 +223,7 @@ ${NOW_BUILDING.bullets.map((b) => `- ${b}`).join("\n")}
 ## Projects
 
 ${PROJECTS.map(
-  (p) => `### ${p.name}\n\n${p.blurb}\n\n- Category: ${p.tag}\n- Stack: ${p.stack.join(", ")}${p.url ? `\n- Live: ${p.url}` : ""}`
+  (p) => `### [${p.name}](/projects/${p.id})\n\n${p.blurb}\n\n- Category: ${p.tag}\n- Stack: ${p.stack.join(", ")}${p.url ? `\n- Live: ${p.url}` : ""}`
 ).join("\n\n")}
 
 ## Stack
@@ -237,8 +245,8 @@ const llms = `# ${PROFILE.name}
 > ${PROFILE.role} based in ${PROFILE.location}. ${PROFILE.tagline}
 
 This site is the portfolio and public record of ${PROFILE.name}'s engineering work.
-A read-only JSON API exposes the same content as structured data, so you should
-call the API rather than scrape the rendered HTML.
+The case studies document engineering decisions and link to available source code.
+A read-only JSON API provides structured project details.
 
 ## When to use this
 
@@ -279,13 +287,14 @@ tool definitions for function calling.
 
 - [Homepage](${ORIGIN}/): Overview of ${PROFILE.name}'s work, projects and stack.
 - [About](${ORIGIN}/about): Full background, track record and experience.
-- [Contact](${ORIGIN}/contact): Every channel for reaching him directly.
+- [Contact](${ORIGIN}/contact): Direct contact and résumé.
+- [Research paper](https://doi.org/${RESEARCH.doi}): ${RESEARCH.title}.
 - [Privacy](${ORIGIN}/privacy): What this site collects and stores.
 - [Résumé (PDF)](${ORIGIN}/Resume_Web.pdf): Printable curriculum vitae.
 
 ## Projects
 
-${PROJECTS.map((p) => `- [${p.name}](${ORIGIN}/api/projects/${p.id}): ${p.blurb}`).join("\n")}
+${PROJECTS.map((p) => `- [${p.name}](${ORIGIN}/projects/${p.id}): ${p.blurb} [JSON](${ORIGIN}/api/projects/${p.id})`).join("\n")}
 
 ## Optional
 
@@ -304,7 +313,40 @@ const NAV = [
   ["/privacy", "privacy"],
 ];
 
-function shell({ slug, title, description, body }) {
+function pageSchema({ slug, canonical, title, description, project }) {
+  const author = { "@id": `${ORIGIN}/#person` };
+  const person = {
+    "@type": "Person", ...author, name: PROFILE.name, url: `${ORIGIN}/`,
+    sameAs: [PROFILE.github, PROFILE.linkedin],
+  };
+  const type = { about: "AboutPage", contact: "ContactPage", projects: "CollectionPage" };
+  const page = {
+    "@type": type[slug] || "WebPage", "@id": `${canonical}#webpage`,
+    url: canonical, name: title, description, isPartOf: { "@id": `${ORIGIN}/#website` },
+  };
+  if (slug === "about" || slug === "contact") page.about = author;
+  if (project) {
+    page.mainEntity = {
+      "@type": "CreativeWork", "@id": `${canonical}#case-study`,
+      name: project.seoTitle || project.name, description, url: canonical,
+      genre: "Engineering case study", author,
+    };
+  }
+  const crumbs = [["Home", `${ORIGIN}/`]];
+  if (project) crumbs.push(["Projects", `${ORIGIN}/projects`]);
+  crumbs.push([project?.name || title, canonical]);
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map(([name, item], i) => ({
+      "@type": "ListItem", position: i + 1, name, item,
+    })),
+  };
+  const graph = [page, breadcrumb];
+  if (project || page.about) graph.push(person);
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+}
+
+function shell({ slug, title, description, body, project }) {
   const isFleetStudy = slug === "projects/fleet-os";
   const canonical = slug ? `${ORIGIN}/${slug}` : `${ORIGIN}/`;
   return `<!doctype html>
@@ -326,7 +368,7 @@ function shell({ slug, title, description, body }) {
 <meta name="twitter:title" content="${escapeHtml(title)}" />
 <meta name="twitter:description" content="${escapeHtml(description)}" />
 <meta name="twitter:image" content="${ORIGIN}/og.png" />
-<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org", "@graph":[{"@type":"WebPage", "@id":canonical+"#webpage", url:canonical, name:title, about:{"@id":ORIGIN+"/#person"}, isPartOf:{"@id":ORIGIN+"/#website"}},{"@type":"BreadcrumbList", itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:ORIGIN+"/"}, ...(slug.startsWith("projects/") ? [{"@type":"ListItem",position:2,name:"Projects",item:ORIGIN+"/projects"}] : []), {"@type":"ListItem",position:slug.startsWith("projects/") ? 3 : 2,name:title,item:canonical}]}]}).replace(/</g,"\\u003c")}</script>
+<script type="application/ld+json">${pageSchema({ slug, canonical, title, description, project })}</script>
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="preload" href="/fonts/jetbrains-mono-latin.1e06740a.woff2" as="font" type="font/woff2" crossorigin />
@@ -386,14 +428,14 @@ ${body}
 const pages = [
   {
     slug: "about",
-    title: `About — ${PROFILE.name}`,
-    description: `Background, track record and engineering experience of ${PROFILE.name}, ${PROFILE.role.toLowerCase()}.`,
+    title: `About ${PROFILE.name} | Gautam Buddha University and research`,
+    description: "Yaduraj Singh studies computer science at Gautam Buddha University. Read about his ERP internship, IEEE microplastics paper and software projects.",
     md: about,
   },
   {
     slug: "contact",
-    title: `Contact — ${PROFILE.name}`,
-    description: `How to reach ${PROFILE.name} directly: email, phone, GitHub and LinkedIn.`,
+    title: `Contact ${PROFILE.name} | Software engineering résumé`,
+    description: "Download Yaduraj Singh’s résumé or email him about software engineering internships, junior roles and project collaborations in India.",
     md: contact,
   },
   {
@@ -419,11 +461,54 @@ const ids = caseStudies.map(p => p.id);
 if (new Set(ids).size !== ids.length || ids.some(id => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))) {
   throw new Error("Project route IDs must be unique URL slugs");
 }
-pages.push({slug:"projects", title:`Projects — ${PROFILE.name}`, description:`Software, AI, infrastructure and mobile projects by ${PROFILE.name}, with engineering case studies and technology choices.`, md: `# Projects by ${PROFILE.name}\n\n${caseStudies.map(p => `## [${p.name}](/projects/${p.id})\n\n${p.blurb}\n\nTechnologies: ${p.stack.join(", ")}`).join("\n\n")}`});
+pages.push({
+  slug: "projects",
+  title: `Software engineering projects | ${PROFILE.name}`,
+  description: "Explore Yaduraj Singh’s projects in container deployment, event ticketing and WebRTC. Read the case studies, try demos and inspect the source code.",
+  md: `# Software engineering projects by ${PROFILE.name}
+
+Start with [Fleet OS](/projects/fleet-os) for container deployment, [Raunak](/projects/raunak) for payment workflows or [MuhDikhai](/projects/muhdikhai) for WebRTC signaling.
+
+${caseStudies.map(p => `## [${p.name}](/projects/${p.id})
+
+${p.blurb}
+
+Technologies: ${p.stack.join(", ")}`).join("\n\n")}`,
+});
+
 for (const p of caseStudies) {
   const cs = p.caseStudy;
-  pages.push({slug:`projects/${p.id}`, title:`${p.seoTitle || p.name} — ${PROFILE.name}`, description:p.seoDescription || p.blurb, project: p,
-    md:`# ${p.seoTitle || p.name}\n\nBy [${PROFILE.name}](/about).\n\n${p.blurb}\n\n## Problem\n\n${cs.problem}\n\n## Engineering approach\n\n${cs.approach.map(x => `- ${x}`).join("\n")}\n\n## Technical decisions\n\n${(cs.decisions || []).map(x => `- ${x}`).join("\n")}\n\n${(cs.sections || []).map(section => `## ${section.title}\n\n${(section.paragraphs || []).join("\n\n")}\n\n${section.code ? "```text\n" + section.code + "\n```\n\n" : ""}${(section.items || []).map(item => `- ${item}`).join("\n")}\n\n${(section.links || []).map(link => `- [${link.label}](${link.url})`).join("\n")}`).join("\n\n")}\n\n## Technology stack\n\n${p.stack.join(", ")}\n\n## Links\n\n${p.url ? `[Project website](${p.url})` : ""}\n\n${p.repo ? `[Source profile or repository](${p.repo})` : ""}\n\n[All projects](/projects) · [Contact ${PROFILE.name}](/contact)\n`.replace(/\n{3,}/g, "\n\n")});
+  const related = caseStudies.find(other => other.id === cs.related);
+  const sections = (cs.sections || []).map(section => [
+    `## ${section.title}`,
+    ...(section.paragraphs || []),
+    section.code && "```text\n" + section.code + "\n```",
+    section.items?.map(item => `- ${item}`).join("\n"),
+    section.links?.map(link => `- [${link.label}](${link.url})`).join("\n"),
+  ].filter(Boolean).join("\n\n"));
+  const heading = p.seoTitle || p.name;
+  const md = [
+    `# ${heading}`,
+    `By [${PROFILE.name}](/about)`,
+    p.blurb,
+    cs.question && `## ${cs.question}`,
+    cs.answer,
+    "## Problem", cs.problem,
+    "## Engineering approach", cs.approach.map(x => `- ${x}`).join("\n"),
+    "## Technical decisions", cs.decisions?.map(x => `- ${x}`).join("\n"),
+    ...sections,
+    "## Technology stack", p.stack.join(", "),
+    "## Links",
+    p.url && `[Open ${p.name}](${p.url})`,
+    p.repo && `[${p.name} source code on GitHub](${p.repo})`,
+    related && `Related case study — [${related.seoTitle || related.name}](/projects/${related.id})`,
+    `[All projects](/projects) · [Contact ${PROFILE.name}](/contact)`,
+  ].filter(Boolean).join("\n\n") + "\n";
+  pages.push({
+    slug: `projects/${p.id}`,
+    title: `${heading} | ${PROFILE.name}`,
+    description: p.seoDescription || p.blurb, project: p, md,
+  });
 }
 
 function write(file, contents) {

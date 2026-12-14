@@ -13,6 +13,9 @@ module.exports = function handler(req, res) {
     role: PROFILE.role,
     location: PROFILE.location,
     tagline: PROFILE.tagline,
+    education: PROFILE.education,
+    availability: PROFILE.availability,
+    research: data.RESEARCH,
     links: {
       portfolio: `https://${PROFILE.portfolio}`,
       github: PROFILE.github,

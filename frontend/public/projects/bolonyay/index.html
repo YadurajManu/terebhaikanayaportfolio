@@ -4,20 +4,20 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#050505" />
-<title>Bolonyay — Yaduraj Singh</title>
-<meta name="description" content="Multilingual legal aid iOS app — petitioners with regional advocates. Voice-assisted forms, automated PDF reports." />
+<title>Bolonyay voice forms and PDF export on iOS | Yaduraj Singh</title>
+<meta name="description" content="How Bolonyay combines regional-language speech recognition, on-device PDF generation with PDFKit and advocate matching in an iOS app." />
 <link rel="canonical" href="https://yaduraj.me/projects/bolonyay" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="alternate" type="text/markdown" href="https://yaduraj.me/md/projects/bolonyay.md" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://yaduraj.me/projects/bolonyay" />
-<meta property="og:title" content="Bolonyay — Yaduraj Singh" />
-<meta property="og:description" content="Multilingual legal aid iOS app — petitioners with regional advocates. Voice-assisted forms, automated PDF reports." />
+<meta property="og:title" content="Bolonyay voice forms and PDF export on iOS | Yaduraj Singh" />
+<meta property="og:description" content="How Bolonyay combines regional-language speech recognition, on-device PDF generation with PDFKit and advocate matching in an iOS app." />
 <meta property="og:image" content="https://yaduraj.me/og.png" />
-<meta name="twitter:title" content="Bolonyay — Yaduraj Singh" />
-<meta name="twitter:description" content="Multilingual legal aid iOS app — petitioners with regional advocates. Voice-assisted forms, automated PDF reports." />
+<meta name="twitter:title" content="Bolonyay voice forms and PDF export on iOS | Yaduraj Singh" />
+<meta name="twitter:description" content="How Bolonyay combines regional-language speech recognition, on-device PDF generation with PDFKit and advocate matching in an iOS app." />
 <meta name="twitter:image" content="https://yaduraj.me/og.png" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://yaduraj.me/projects/bolonyay#webpage","url":"https://yaduraj.me/projects/bolonyay","name":"Bolonyay — Yaduraj Singh","about":{"@id":"https://yaduraj.me/#person"},"isPartOf":{"@id":"https://yaduraj.me/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://yaduraj.me/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://yaduraj.me/projects"},{"@type":"ListItem","position":3,"name":"Bolonyay — Yaduraj Singh","item":"https://yaduraj.me/projects/bolonyay"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://yaduraj.me/projects/bolonyay#webpage","url":"https://yaduraj.me/projects/bolonyay","name":"Bolonyay voice forms and PDF export on iOS | Yaduraj Singh","description":"How Bolonyay combines regional-language speech recognition, on-device PDF generation with PDFKit and advocate matching in an iOS app.","isPartOf":{"@id":"https://yaduraj.me/#website"},"mainEntity":{"@type":"CreativeWork","@id":"https://yaduraj.me/projects/bolonyay#case-study","name":"Bolonyay voice forms and PDF export on iOS","description":"How Bolonyay combines regional-language speech recognition, on-device PDF generation with PDFKit and advocate matching in an iOS app.","url":"https://yaduraj.me/projects/bolonyay","genre":"Engineering case study","author":{"@id":"https://yaduraj.me/#person"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://yaduraj.me/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://yaduraj.me/projects"},{"@type":"ListItem","position":3,"name":"Bolonyay","item":"https://yaduraj.me/projects/bolonyay"}]},{"@type":"Person","@id":"https://yaduraj.me/#person","name":"Yaduraj Singh","url":"https://yaduraj.me/","sameAs":["https://github.com/YadurajManu","https://www.linkedin.com/in/yadurajenc"]}]}</script>
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="preload" href="/fonts/jetbrains-mono-latin.1e06740a.woff2" as="font" type="font/woff2" crossorigin />
@@ -57,11 +57,13 @@ footer a{color:var(--text-3)}
 <div class="wrap">
 <header><nav aria-label="Main navigation"><a href="/">home</a><a href="/about">about</a><a href="/projects">projects</a><a href="/docs">docs</a><a href="/contact">contact</a><a href="/privacy">privacy</a></nav></header>
 <main>
-<h1>Bolonyay</h1>
-<p>By <a href="/about">Yaduraj Singh</a>.</p>
+<h1>Bolonyay voice forms and PDF export on iOS</h1>
+<p>By <a href="/about">Yaduraj Singh</a></p>
 <p>Multilingual legal aid iOS app — petitioners with regional advocates. Voice-assisted forms, automated PDF reports.</p>
+<h2>Which parts of the form workflow run on the phone?</h2>
+<p>The app turns speech into form entries and uses PDFKit to create the document on the iPhone. PDF generation works offline. The separate advocate matching feature uses Firestore.</p>
 <h2>Problem</h2>
-<p>Legal aid in regional languages is broken. Built voice-first iOS forms that auto-generate filing-ready PDFs.</p>
+<p>Filling out a legal aid form can be difficult when the interface does not support the language a person speaks. The app combines dictation with PDF forms.</p>
 <h2>Engineering approach</h2>
 <ul><li>Speech-to-text in regional languages.</li><li>PDFKit composes filing templates client-side.</li><li>Firestore matches petitioners with verified advocates.</li></ul>
 <h2>Technical decisions</h2>
@@ -69,7 +71,7 @@ footer a{color:var(--text-3)}
 <h2>Technology stack</h2>
 <p>Swift, Firestore, PDFKit, STT</p>
 <h2>Links</h2>
-<p><a href="https://github.com/YadurajManu">Source profile or repository</a></p>
+<p>Related case study — <a href="/projects/gbu-timetable">GBU Timetable iOS app and WidgetKit widget</a></p>
 <p><a href="/projects">All projects</a> · <a href="/contact">Contact Yaduraj Singh</a></p>
 </main>
 <footer>

@@ -4,20 +4,20 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#050505" />
-<title>GBU Timetable — Yaduraj Singh</title>
-<meta name="description" content="Official iOS app for GBU students. Live home-screen widgets via WidgetKit. Real-time schedule updates." />
+<title>GBU Timetable iOS app and WidgetKit widget | Yaduraj Singh</title>
+<meta name="description" content="How the Gautam Buddha University timetable app uses SwiftUI, Combine and WidgetKit to show the next class on an iPhone home screen." />
 <link rel="canonical" href="https://yaduraj.me/projects/gbu-timetable" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="alternate" type="text/markdown" href="https://yaduraj.me/md/projects/gbu-timetable.md" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://yaduraj.me/projects/gbu-timetable" />
-<meta property="og:title" content="GBU Timetable — Yaduraj Singh" />
-<meta property="og:description" content="Official iOS app for GBU students. Live home-screen widgets via WidgetKit. Real-time schedule updates." />
+<meta property="og:title" content="GBU Timetable iOS app and WidgetKit widget | Yaduraj Singh" />
+<meta property="og:description" content="How the Gautam Buddha University timetable app uses SwiftUI, Combine and WidgetKit to show the next class on an iPhone home screen." />
 <meta property="og:image" content="https://yaduraj.me/og.png" />
-<meta name="twitter:title" content="GBU Timetable — Yaduraj Singh" />
-<meta name="twitter:description" content="Official iOS app for GBU students. Live home-screen widgets via WidgetKit. Real-time schedule updates." />
+<meta name="twitter:title" content="GBU Timetable iOS app and WidgetKit widget | Yaduraj Singh" />
+<meta name="twitter:description" content="How the Gautam Buddha University timetable app uses SwiftUI, Combine and WidgetKit to show the next class on an iPhone home screen." />
 <meta name="twitter:image" content="https://yaduraj.me/og.png" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://yaduraj.me/projects/gbu-timetable#webpage","url":"https://yaduraj.me/projects/gbu-timetable","name":"GBU Timetable — Yaduraj Singh","about":{"@id":"https://yaduraj.me/#person"},"isPartOf":{"@id":"https://yaduraj.me/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://yaduraj.me/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://yaduraj.me/projects"},{"@type":"ListItem","position":3,"name":"GBU Timetable — Yaduraj Singh","item":"https://yaduraj.me/projects/gbu-timetable"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://yaduraj.me/projects/gbu-timetable#webpage","url":"https://yaduraj.me/projects/gbu-timetable","name":"GBU Timetable iOS app and WidgetKit widget | Yaduraj Singh","description":"How the Gautam Buddha University timetable app uses SwiftUI, Combine and WidgetKit to show the next class on an iPhone home screen.","isPartOf":{"@id":"https://yaduraj.me/#website"},"mainEntity":{"@type":"CreativeWork","@id":"https://yaduraj.me/projects/gbu-timetable#case-study","name":"GBU Timetable iOS app and WidgetKit widget","description":"How the Gautam Buddha University timetable app uses SwiftUI, Combine and WidgetKit to show the next class on an iPhone home screen.","url":"https://yaduraj.me/projects/gbu-timetable","genre":"Engineering case study","author":{"@id":"https://yaduraj.me/#person"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://yaduraj.me/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://yaduraj.me/projects"},{"@type":"ListItem","position":3,"name":"GBU Timetable","item":"https://yaduraj.me/projects/gbu-timetable"}]},{"@type":"Person","@id":"https://yaduraj.me/#person","name":"Yaduraj Singh","url":"https://yaduraj.me/","sameAs":["https://github.com/YadurajManu","https://www.linkedin.com/in/yadurajenc"]}]}</script>
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
 <link rel="preload" href="/fonts/jetbrains-mono-latin.1e06740a.woff2" as="font" type="font/woff2" crossorigin />
@@ -57,9 +57,11 @@ footer a{color:var(--text-3)}
 <div class="wrap">
 <header><nav aria-label="Main navigation"><a href="/">home</a><a href="/about">about</a><a href="/projects">projects</a><a href="/docs">docs</a><a href="/contact">contact</a><a href="/privacy">privacy</a></nav></header>
 <main>
-<h1>GBU Timetable</h1>
-<p>By <a href="/about">Yaduraj Singh</a>.</p>
-<p>Official iOS app for GBU students. Live home-screen widgets via WidgetKit. Real-time schedule updates.</p>
+<h1>GBU Timetable iOS app and WidgetKit widget</h1>
+<p>By <a href="/about">Yaduraj Singh</a></p>
+<p>An iOS timetable for Gautam Buddha University students, with schedule updates in the app and a home-screen widget.</p>
+<h2>How does the home-screen widget show the next class?</h2>
+<p>The app reads a daily schedule from a backend API. A WidgetKit timeline supplies the next class to the home screen so students can check it without opening a timetable PDF.</p>
 <h2>Problem</h2>
 <p>GBU students manually checked PDFs for daily schedules. Built a native iOS app + home-screen widget so the next class is one glance away.</p>
 <h2>Engineering approach</h2>
@@ -69,7 +71,7 @@ footer a{color:var(--text-3)}
 <h2>Technology stack</h2>
 <p>SwiftUI, Combine, WidgetKit</p>
 <h2>Links</h2>
-<p><a href="https://apps.apple.com">Project website</a></p>
+<p>Related case study — <a href="/projects/maakosh">Maakosh wearable sensor app for iOS</a></p>
 <p><a href="/projects">All projects</a> · <a href="/contact">Contact Yaduraj Singh</a></p>
 </main>
 <footer>

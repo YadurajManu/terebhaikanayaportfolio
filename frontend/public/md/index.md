@@ -1,21 +1,27 @@
-# Yaduraj Singh — Full-stack engineer · AI/ML builder
+# Yaduraj Singh
 
-> Ships production-grade systems solo — firmware on ESP32, scalable SaaS, iOS apps. Three live products with real users before 21.
+Yaduraj Singh studies computer science at Gautam Buddha University. He built Fleet OS for container deployment and Raunak for event ticketing.
 
-Open to software engineering internships and junior roles. I build full-stack applications, real-time systems and self-hosted infrastructure, with hands-on experience integrating AI into products.
+B.Tech in Computer Science and Engineering (Artificial Intelligence) at Gautam Buddha University, expected 2028. Open to software engineering internships and junior roles.
 
-Third-year B.Tech in Computer Science and Engineering, specializing in AI & ML · Graduating 2028.
+[About Yaduraj](/about) · [Browse projects](/projects) · [Download résumé (PDF)](/Resume_Web.pdf) · [Contact](/contact)
 
-Yaduraj Singh is a 20-year-old full-stack engineer · ai/ml builder based in Dehradun · Greater Noida, India.
+## Research and publication
+
+[Development of a Real-Time Multi Modal Sensor for Field Based Microplastic Detection](https://ieeexplore.ieee.org/document/11469066/)
+
+Yaduraj Singh co-authored this 2026 IEEE conference paper on microplastic detection in water. He contributed to YOLOv8 model training and developed parts of the application and backend.
+
+[DOI 10.1109/IC3ECSBHI67834.2026.11469066](https://doi.org/10.1109/IC3ECSBHI67834.2026.11469066)
 
 ## Highlights
 
-- Self-hosted Linux infrastructure — Nginx, SSL, PM2, systemd. Not just Vercel deploys.
-- Manual WebRTC: full ICE/STUN/TURN + signalling layer. No third-party video SDK.
-- Designed multi-tenancy, RBAC, caching, CI/CD for a hospital SaaS — solo, from a blank repo.
-- Three live production applications with real users before age 21.
-- Hackathon-winning hardware + AI system: ESP32-S3 + FastAPI + Flutter, team of two.
-- AI/ML pipelines: handwriting synthesis, voice + LLM + TTS cognitive OS, wearable vitals monitoring.
+- Built Fleet OS to deploy Linux containers on ARM and x86 machines, including workers behind a home router.
+- Implemented WebRTC signaling with Node.js and Socket.IO, with Redis for matchmaking and TURN for relay fallback.
+- Designed tenant isolation and role-based access for a hospital management application.
+- Connected Cashfree checkout to event bookings and QR admission in Raunak.
+- Built a voice assistant in a two-person team using an ESP32-S3, FastAPI and Flutter.
+- Co-authored an IEEE paper on microplastic detection and contributed to YOLOv8 model training.
 
 ## By the numbers
 
@@ -34,7 +40,7 @@ Yaduraj Singh is a 20-year-old full-stack engineer · ai/ml builder based in Deh
 
 ## Projects
 
-### Fleet OS
+### [Fleet OS](/projects/fleet-os)
 
 A self-hosted deployment platform for Linux containers across hardware you already own. Deploy from the CLI or GitHub, build on opted-in machines, and serve apps from behind NAT.
 
@@ -42,62 +48,59 @@ A self-hosted deployment platform for Linux containers across hardware you alrea
 - Stack: Go, TypeScript, Fastify, Drizzle ORM, PostgreSQL, Redis, Docker BuildKit / Buildx, React, Vite, Caddy
 - Live: https://fleet.plastikworld.xyz
 
-### Raunak
+### [Raunak](/projects/raunak)
 
-An India-first event ticketing platform that takes organizers from event setup to paid bookings and QR-based entry.
+Raunak is a Next.js event ticketing platform for organizers and attendees. It connects event listings, Cashfree checkout and QR check-in.
 
 - Category: Event Tech · Full-Stack Product
 - Stack: Next.js 16, TypeScript, PostgreSQL, Prisma, Cashfree
 - Live: https://raunak.yaduraj.me
 
-### Aarogya Setu
+### [Aarogya Setu](/projects/aarogya-setu)
 
-Multi-tenant hospital SaaS — OPD/IPD queues, EMR, appointments, billing, pharmacy, diagnostics. 6-tier RBAC.
+A multi-tenant hospital application for appointments, patient records, billing and department queues. The demo uses the name Aarogya360.
 
 - Category: SaaS · Self-hosted
 - Stack: Next.js 14, TypeScript, Prisma, PostgreSQL, Redis, Docker
 - Live: https://arogya.yaduraj.me
 
-### Tollgate
+### [Tollgate](/projects/tollgate)
 
-Cost & usage observability for LLM APIs. Reverse proxy for OpenAI, Anthropic and OpenAI-compatible providers — one base URL for per-feature cost, caching, budgets and runaway-agent alerts.
+Tollgate is a proxy for LLM APIs that attributes costs to product features and enforces spending limits.
 
 - Category: LLMOps · Proxy
 - Stack: OpenAI API, Anthropic API, OpenRouter, Vercel
 - Live: https://tollgate.yaduraj.me/
 
-### MuhDikhai
+### [MuhDikhai](/projects/muhdikhai)
 
 WebRTC video chat with a Node.js signaling server, Socket.io offer/answer exchange, Redis matchmaking and configurable TURN fallback.
 
 - Category: Real-time · WebRTC
 - Stack: Node.js, TypeScript, WebRTC, Socket.io, Redis, PostgreSQL
-- Live: https://batchit.yaduraj.me
 
-### SecondMind / CortX
+### [SecondMind / CortX](/projects/cortx)
 
 Cognitive OS on ESP32-S3 Sense. Voice → faster-whisper → local LLM → Coqui TTS. VAD firmware, Opus compression.
 
 - Category: Hackathon Winner
 - Stack: ESP32-S3, FastAPI, Flutter, Neo4j, Qdrant
-- Live: https://cortx.yaduraj.me
 
-### GBU Timetable
+### [GBU Timetable](/projects/gbu-timetable)
 
-Official iOS app for GBU students. Live home-screen widgets via WidgetKit. Real-time schedule updates.
+An iOS timetable for Gautam Buddha University students, with schedule updates in the app and a home-screen widget.
 
-- Category: iOS · App Store
+- Category: iOS · WidgetKit
 - Stack: SwiftUI, Combine, WidgetKit
-- Live: https://apps.apple.com
 
-### Maakosh
+### [Maakosh](/projects/maakosh)
 
 Maternal & neonatal health iOS app. Wearable sensor integration (MAX30100, EMG) for real-time vitals. Role-based.
 
 - Category: Hackathon Winner
 - Stack: Swift, Firebase, ThingSpeak
 
-### Bolonyay
+### [Bolonyay](/projects/bolonyay)
 
 Multilingual legal aid iOS app — petitioners with regional advocates. Voice-assisted forms, automated PDF reports.
 

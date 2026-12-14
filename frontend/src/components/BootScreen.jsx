@@ -2,6 +2,8 @@ import { useLayoutEffect, useRef } from "react";
 import "./BootScreen.css";
 export function shouldPlayIntro() {
   if (typeof window === "undefined" || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return false;
+  // Leave the introduction available via the Play intro button.
+  if (window.matchMedia?.("(max-width: 767px)").matches) return false;
   try { return !sessionStorage.getItem("yr-booted"); } catch { return true; }
 }
 export default function BootScreen({ onDone }) {

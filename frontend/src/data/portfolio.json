@@ -1,11 +1,11 @@
 {
   "ABOUT_POINTS": [
-    "Self-hosted Linux infrastructure — Nginx, SSL, PM2, systemd. Not just Vercel deploys.",
-    "Manual WebRTC: full ICE/STUN/TURN + signalling layer. No third-party video SDK.",
-    "Designed multi-tenancy, RBAC, caching, CI/CD for a hospital SaaS — solo, from a blank repo.",
-    "Three live production applications with real users before age 21.",
-    "Hackathon-winning hardware + AI system: ESP32-S3 + FastAPI + Flutter, team of two.",
-    "AI/ML pipelines: handwriting synthesis, voice + LLM + TTS cognitive OS, wearable vitals monitoring."
+    "Built Fleet OS to deploy Linux containers on ARM and x86 machines, including workers behind a home router.",
+    "Implemented WebRTC signaling with Node.js and Socket.IO, with Redis for matchmaking and TURN for relay fallback.",
+    "Designed tenant isolation and role-based access for a hospital management application.",
+    "Connected Cashfree checkout to event bookings and QR admission in Raunak.",
+    "Built a voice assistant in a two-person team using an ESP32-S3, FastAPI and Flutter.",
+    "Co-authored an IEEE paper on microplastic detection and contributed to YOLOv8 model training."
   ],
   "EXPERIENCE": [
     {
@@ -13,9 +13,9 @@
       "org": "Gautam Buddha University",
       "period": "2024 · 6 months",
       "points": [
-        "Sole architect of a ground-up institutional ERP — ER diagrams, API contracts, to production deployment.",
-        "Modules: student lifecycle, automated attendance, fee ledger, timetable engine, faculty/admin portals.",
-        "Eliminated 100% paper workflows. ~60% admin overhead reduction."
+        "Designed and deployed a university ERP with a Node.js and Express API, a React interface and role-based access using JWT.",
+        "Built modules for student records, attendance, fee ledgers, timetables and faculty administration.",
+        "Reviewed the workflows with university staff in weekly demos and replaced paper forms with digital records."
       ],
       "stack": [
         "Node.js",
@@ -29,17 +29,17 @@
   "PROFILE": {
     "name": "Yaduraj Singh",
     "age": 20,
-    "role": "Full-stack engineer · AI/ML builder",
+    "role": "Full-stack software engineer",
     "location": "Dehradun · Greater Noida, India",
     "email": "yadurajsingham@gmail.com",
     "phone": "+91 9220916445",
     "portfolio": "yaduraj.me",
     "github": "https://github.com/YadurajManu",
     "linkedin": "https://www.linkedin.com/in/yadurajenc",
-    "tagline": "Ships production-grade systems solo — firmware on ESP32, scalable SaaS, iOS apps. Three live products with real users before 21.",
+    "tagline": "Yaduraj Singh studies computer science at Gautam Buddha University. He built Fleet OS for container deployment and Raunak for event ticketing.",
     "availability": "Open to software engineering internships and junior roles",
-    "intro": "I build full-stack applications, real-time systems and self-hosted infrastructure, with hands-on experience integrating AI into products.",
-    "education": "Third-year B.Tech in Computer Science and Engineering, specializing in AI & ML · Graduating 2028"
+    "intro": "I build full-stack products and self-hosted infrastructure, from event ticketing with Raunak to container deployments with Fleet OS.",
+    "education": "B.Tech in Computer Science and Engineering (Artificial Intelligence) at Gautam Buddha University, expected 2028"
   },
   "PROJECTS": [
     {
@@ -185,18 +185,21 @@
               }
             ]
           }
-        ]
+        ],
+        "question": "How does Fleet OS deploy containers behind NAT?",
+        "answer": "Each worker opens an outbound connection to the control plane. The ingress service uses that connection to route requests to the worker. The worker needs no forwarded ports, but the ingress, registry and control plane must be reachable.",
+        "related": "muhdikhai"
       },
-      "seoDescription": "How Fleet OS deploys Linux containers across ARM and x86 machines using outbound Go agents, delegated BuildKit jobs and health-gated rollouts.",
+      "seoDescription": "How Yaduraj Singh built Fleet OS to deploy Docker containers behind NAT with outbound Go agents, BuildKit and health checks.",
       "blurb": "A self-hosted deployment platform for Linux containers across hardware you already own. Deploy from the CLI or GitHub, build on opted-in machines, and serve apps from behind NAT.",
       "featured": true,
       "live": true,
-      "seoTitle": "Fleet OS: self-hosted container orchestration across ARM and x86"
+      "seoTitle": "Fleet OS for ARM and x86 container deployment"
     },
     {
       "id": "raunak",
       "name": "Raunak",
-      "blurb": "An India-first event ticketing platform that takes organizers from event setup to paid bookings and QR-based entry.",
+      "blurb": "Raunak is a Next.js event ticketing platform for organizers and attendees. It connects event listings, Cashfree checkout and QR check-in.",
       "stack": [
         "Next.js 16",
         "TypeScript",
@@ -217,7 +220,7 @@
         "position": "top"
       },
       "caseStudy": {
-        "problem": "Hosting an event spans two connected jobs: helping people find and book it, then getting each attendee through the door. Raunak brings the organizer workflow and attendee ticket experience into one India-first platform.",
+        "problem": "A successful payment needs to result in one confirmed booking. At the venue, staff also need to know whether the ticket is still valid and whether someone has already used it.",
         "approach": [
           "Organizers configure event details, media, ticket prices and inventory, then submit listings for review before publication.",
           "Attendees can book free tickets or use Cashfree checkout for paid tickets; bookings and inventory are validated by the platform.",
@@ -227,15 +230,36 @@
         "decisions": [
           "Keep event publishing behind a review step, while giving organizers a workspace for event setup and booking management.",
           "Tie entry validation to booking status so staff can identify tickets that cannot be admitted."
+        ],
+        "question": "How does Raunak confirm a paid ticket?",
+        "answer": "Raunak holds ticket inventory during checkout. The Next.js backend checks the Cashfree webhook signature and order state before confirming a booking, with a guard against duplicate confirmations. At entry, staff scan the signed QR code to check whether the ticket has already been used.",
+        "related": "aarogya-setu",
+        "sections": [
+          {
+            "title": "What happens when a callback or scan repeats?",
+            "paragraphs": [
+              "Payment confirmation and event admission are separate decisions. Receiving a payment callback twice should still produce one booking. Scanning the same ticket twice should show staff that the first admission was already recorded."
+            ],
+            "links": [
+              {
+                "label": "Raunak booking flow and project scope",
+                "url": "https://github.com/YadurajManu/raunak#readme"
+              },
+              {
+                "label": "Cashfree webhook signature verification",
+                "url": "https://www.cashfree.com/docs/payments/online/webhooks/signature-verification"
+              }
+            ]
+          }
         ]
       },
-      "seoTitle": "Raunak: India-first event ticketing and management",
-      "seoDescription": "Raunak connects event discovery, organizer tools, ticket bookings, Cashfree checkout and QR check-in in one India-first platform."
+      "seoTitle": "Raunak event ticketing and QR check-in",
+      "seoDescription": "See how Raunak handles event bookings, Cashfree payments and QR check-in in Next.js, including duplicate payment confirmations and repeat scans."
     },
     {
       "id": "aarogya-setu",
       "name": "Aarogya Setu",
-      "blurb": "Multi-tenant hospital SaaS — OPD/IPD queues, EMR, appointments, billing, pharmacy, diagnostics. 6-tier RBAC.",
+      "blurb": "A multi-tenant hospital application for appointments, patient records, billing and department queues. The demo uses the name Aarogya360.",
       "stack": [
         "Next.js 14",
         "TypeScript",
@@ -245,10 +269,9 @@
         "Docker"
       ],
       "url": "https://arogya.yaduraj.me",
-      "repo": "https://github.com/YadurajManu",
+      "repo": null,
       "tag": "SaaS · Self-hosted",
       "live": true,
-      "lastDeploy": "3d ago",
       "metrics": [
         {
           "k": "RBAC tiers",
@@ -268,7 +291,7 @@
         }
       ],
       "caseStudy": {
-        "problem": "Hospitals in India still run on paper. Existing EMR vendors are bloated, expensive, and not multi-tenant. I wanted one platform a 50-bed clinic and a 500-bed hospital can both run.",
+        "problem": "Hospitals need to manage appointments, queues and billing without mixing records between organizations. Staff and patients also need different permissions within each hospital.",
         "approach": [
           "Designed a 6-tier RBAC matrix from scratch (super-admin → patient).",
           "Multi-tenant Postgres with Prisma — schema-per-tenant evaluated, settled on row-level isolation.",
@@ -280,13 +303,18 @@
           "Chose Prisma over raw SQL for type-safety across 9 modules.",
           "Picked self-hosted over Vercel — cost predictability + SSH debug access.",
           "OPD/IPD queue logic kept stateful in Redis — sub-100ms updates."
-        ]
-      }
+        ],
+        "question": "How are hospital records separated?",
+        "answer": "The application stores records for multiple hospitals in shared PostgreSQL tables. Tenant boundaries apply to rows, while roles determine which actions a user can take. Prisma handles database access and Redis holds queue state.",
+        "related": "raunak"
+      },
+      "seoTitle": "Aarogya Setu hospital software with Prisma",
+      "seoDescription": "How a multi-tenant hospital application uses PostgreSQL, Prisma, Redis and role-based access for patient records, queues and billing."
     },
     {
       "id": "tollgate",
       "name": "Tollgate",
-      "blurb": "Cost & usage observability for LLM APIs. Reverse proxy for OpenAI, Anthropic and OpenAI-compatible providers — one base URL for per-feature cost, caching, budgets and runaway-agent alerts.",
+      "blurb": "Tollgate is a proxy for LLM APIs that attributes costs to product features and enforces spending limits.",
       "stack": [
         "OpenAI API",
         "Anthropic API",
@@ -328,9 +356,13 @@
           "OpenAI-compatible surface over a client library — adopting it is a base URL change, not a migration.",
           "Proxy rather than SDK wrapper, so every language and framework is covered at once.",
           "Budgets enforced at the gateway — a guard the calling code cannot forget to apply."
-        ]
+        ],
+        "question": "How does Tollgate track LLM costs by feature?",
+        "answer": "Route model requests through Tollgate and tag each request with the feature that triggered it. The gateway groups spend by tag, checks budgets and can reuse cached responses for exact matches.",
+        "related": "fleet-os"
       },
-      "seoDescription": "LLM API cost monitoring with per-feature spend, exact-match caching, hard budgets and runaway-agent alerts through a shared reverse proxy."
+      "seoDescription": "How Tollgate attributes LLM API spend to product features using request tags, exact-match caching and gateway budgets.",
+      "seoTitle": "Tollgate for tracking LLM API costs by feature"
     },
     {
       "id": "muhdikhai",
@@ -344,11 +376,10 @@
         "Redis",
         "PostgreSQL"
       ],
-      "url": "https://batchit.yaduraj.me",
-      "repo": "https://github.com/YaduEnc/MuhDikhai",
+      "url": null,
+      "repo": "https://github.com/YadurajManu/MuhDikhai",
       "tag": "Real-time · WebRTC",
-      "live": true,
-      "lastDeploy": "1w ago",
+      "live": false,
       "metrics": [
         {
           "k": "Signaling",
@@ -435,18 +466,21 @@
             "links": [
               {
                 "label": "Browser WebRTC hook: offer, answer, ICE and TURN configuration",
-                "url": "https://github.com/YaduEnc/MuhDikhai/blob/8ae5018cfd9c2216d6ed596fa18214d3c515ae01/web-next/src/hooks/useWebRTC.js"
+                "url": "https://github.com/YadurajManu/MuhDikhai/blob/8ae5018cfd9c2216d6ed596fa18214d3c515ae01/web-next/src/hooks/useWebRTC.js"
               },
               {
                 "label": "Node.js signaling, Redis matching and disconnect cleanup",
-                "url": "https://github.com/YaduEnc/MuhDikhai/blob/8ae5018cfd9c2216d6ed596fa18214d3c515ae01/PlasticWorld/src/config/socket.ts"
+                "url": "https://github.com/YadurajManu/MuhDikhai/blob/8ae5018cfd9c2216d6ed596fa18214d3c515ae01/PlasticWorld/src/config/socket.ts"
               }
             ]
           }
-        ]
+        ],
+        "question": "What does the Node.js signaling server do?",
+        "answer": "MuhDikhai uses an atomic Redis Lua operation to match a user or add them to the queue. Node.js relays offers, answers and ICE candidates through Socket.IO. WebRTC carries the media directly or via TURN when a relay is configured.",
+        "related": "fleet-os"
       },
-      "seoTitle": "MuhDikhai: WebRTC signaling server with Node.js",
-      "seoDescription": "A WebRTC signaling server case study: Node.js, Socket.io, offer/answer exchange, ICE candidates, Redis matchmaking and reconnect handling."
+      "seoTitle": "MuhDikhai WebRTC signaling server with Node.js",
+      "seoDescription": "Follow a WebRTC call through Socket.IO signaling, Redis matchmaking, ICE negotiation and TURN fallback in MuhDikhai, with source code."
     },
     {
       "id": "cortx",
@@ -459,11 +493,10 @@
         "Neo4j",
         "Qdrant"
       ],
-      "url": "https://cortx.yaduraj.me",
+      "url": null,
       "repo": null,
       "tag": "Hackathon Winner",
-      "live": true,
-      "lastDeploy": "via cloudflare tunnel",
+      "live": false,
       "metrics": [
         {
           "k": "Latency",
@@ -488,24 +521,28 @@
         ],
         "decisions": [
           "Local LLM over OpenAI — privacy + cost.",
-          "Opus over WAV — 10x bandwidth reduction over BLE."
-        ]
-      }
+          "Used Opus audio compression to reduce the bandwidth needed for BLE transfers."
+        ],
+        "question": "Where does the voice model run?",
+        "answer": "The ESP32-S3 captures speech and sends compressed audio to a FastAPI backend. The backend runs transcription, calls a locally hosted language model and synthesizes the reply. A Flutter app provides the controls.",
+        "related": "tollgate"
+      },
+      "seoTitle": "CortX local voice assistant on ESP32-S3",
+      "seoDescription": "Follow speech from an ESP32-S3 microphone through FastAPI, faster-whisper, a local language model and Coqui text-to-speech in CortX."
     },
     {
       "id": "gbu-timetable",
       "name": "GBU Timetable",
-      "blurb": "Official iOS app for GBU students. Live home-screen widgets via WidgetKit. Real-time schedule updates.",
+      "blurb": "An iOS timetable for Gautam Buddha University students, with schedule updates in the app and a home-screen widget.",
       "stack": [
         "SwiftUI",
         "Combine",
         "WidgetKit"
       ],
-      "url": "https://apps.apple.com",
+      "url": null,
       "repo": null,
-      "tag": "iOS · App Store",
-      "live": true,
-      "lastDeploy": "App Store",
+      "tag": "iOS · WidgetKit",
+      "live": false,
       "metrics": [
         {
           "k": "Users",
@@ -513,7 +550,7 @@
         },
         {
           "k": "Widget",
-          "v": "Live"
+          "v": "WidgetKit"
         }
       ],
       "caseStudy": {
@@ -526,8 +563,13 @@
         "decisions": [
           "iOS first — Android version pending.",
           "Widget over notifications — less intrusive."
-        ]
-      }
+        ],
+        "question": "How does the home-screen widget show the next class?",
+        "answer": "The app reads a daily schedule from a backend API. A WidgetKit timeline supplies the next class to the home screen so students can check it without opening a timetable PDF.",
+        "related": "maakosh"
+      },
+      "seoTitle": "GBU Timetable iOS app and WidgetKit widget",
+      "seoDescription": "How the Gautam Buddha University timetable app uses SwiftUI, Combine and WidgetKit to show the next class on an iPhone home screen."
     },
     {
       "id": "maakosh",
@@ -539,7 +581,7 @@
         "ThingSpeak"
       ],
       "url": null,
-      "repo": "https://github.com/YadurajManu",
+      "repo": null,
       "tag": "Hackathon Winner",
       "live": false,
       "metrics": [
@@ -553,7 +595,7 @@
         }
       ],
       "caseStudy": {
-        "problem": "Rural India lacks maternal-health monitoring. Built a wearable + iOS app that streams vitals to ASHA workers.",
+        "problem": "Mothers and health workers need different views of the same readings. The app collects sensor data even when the internet connection drops.",
         "approach": [
           "MAX30100 (SpO2 + HR) + EMG sensor over BLE.",
           "ThingSpeak as IoT broker; Firestore for clinical records.",
@@ -562,8 +604,13 @@
         "decisions": [
           "Firebase over custom backend — hackathon constraint.",
           "Designed offline-first; sync when online."
-        ]
-      }
+        ],
+        "question": "How does Maakosh collect readings?",
+        "answer": "The iOS app receives readings from MAX30100 and EMG sensors over Bluetooth Low Energy. It uses different views for mothers and health workers and syncs stored records when connectivity returns.",
+        "related": "gbu-timetable"
+      },
+      "seoTitle": "Maakosh wearable sensor app for iOS",
+      "seoDescription": "See how Maakosh connects wearable sensors to an iOS app over Bluetooth Low Energy and syncs readings for mothers and health workers."
     },
     {
       "id": "bolonyay",
@@ -576,7 +623,7 @@
         "STT"
       ],
       "url": null,
-      "repo": "https://github.com/YadurajManu",
+      "repo": null,
       "tag": "iOS · Legal Aid",
       "live": false,
       "metrics": [
@@ -590,7 +637,7 @@
         }
       ],
       "caseStudy": {
-        "problem": "Legal aid in regional languages is broken. Built voice-first iOS forms that auto-generate filing-ready PDFs.",
+        "problem": "Filling out a legal aid form can be difficult when the interface does not support the language a person speaks. The app combines dictation with PDF forms.",
         "approach": [
           "Speech-to-text in regional languages.",
           "PDFKit composes filing templates client-side.",
@@ -599,8 +646,13 @@
         "decisions": [
           "Voice forms over text — accessibility first.",
           "On-device PDF gen — works offline."
-        ]
-      }
+        ],
+        "question": "Which parts of the form workflow run on the phone?",
+        "answer": "The app turns speech into form entries and uses PDFKit to create the document on the iPhone. PDF generation works offline. The separate advocate matching feature uses Firestore.",
+        "related": "gbu-timetable"
+      },
+      "seoTitle": "Bolonyay voice forms and PDF export on iOS",
+      "seoDescription": "How Bolonyay combines regional-language speech recognition, on-device PDF generation with PDFKit and advocate matching in an iOS app."
     }
   ],
   "STACK": [
@@ -709,5 +761,11 @@
       "value": "04",
       "label": "self-hosted servers"
     }
-  ]
+  ],
+  "RESEARCH": {
+    "title": "Development of a Real-Time Multi Modal Sensor for Field Based Microplastic Detection",
+    "doi": "10.1109/IC3ECSBHI67834.2026.11469066",
+    "url": "https://ieeexplore.ieee.org/document/11469066/",
+    "contribution": "Yaduraj Singh co-authored this 2026 IEEE conference paper on microplastic detection in water. He contributed to YOLOv8 model training and developed parts of the application and backend."
+  }
 }

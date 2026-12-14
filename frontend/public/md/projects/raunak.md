@@ -1,12 +1,16 @@
-# Raunak: India-first event ticketing and management
+# Raunak event ticketing and QR check-in
 
-By [Yaduraj Singh](/about).
+By [Yaduraj Singh](/about)
 
-An India-first event ticketing platform that takes organizers from event setup to paid bookings and QR-based entry.
+Raunak is a Next.js event ticketing platform for organizers and attendees. It connects event listings, Cashfree checkout and QR check-in.
+
+## How does Raunak confirm a paid ticket?
+
+Raunak holds ticket inventory during checkout. The Next.js backend checks the Cashfree webhook signature and order state before confirming a booking, with a guard against duplicate confirmations. At entry, staff scan the signed QR code to check whether the ticket has already been used.
 
 ## Problem
 
-Hosting an event spans two connected jobs: helping people find and book it, then getting each attendee through the door. Raunak brings the organizer workflow and attendee ticket experience into one India-first platform.
+A successful payment needs to result in one confirmed booking. At the venue, staff also need to know whether the ticket is still valid and whether someone has already used it.
 
 ## Engineering approach
 
@@ -20,14 +24,23 @@ Hosting an event spans two connected jobs: helping people find and book it, then
 - Keep event publishing behind a review step, while giving organizers a workspace for event setup and booking management.
 - Tie entry validation to booking status so staff can identify tickets that cannot be admitted.
 
+## What happens when a callback or scan repeats?
+
+Payment confirmation and event admission are separate decisions. Receiving a payment callback twice should still produce one booking. Scanning the same ticket twice should show staff that the first admission was already recorded.
+
+- [Raunak booking flow and project scope](https://github.com/YadurajManu/raunak#readme)
+- [Cashfree webhook signature verification](https://www.cashfree.com/docs/payments/online/webhooks/signature-verification)
+
 ## Technology stack
 
 Next.js 16, TypeScript, PostgreSQL, Prisma, Cashfree
 
 ## Links
 
-[Project website](https://raunak.yaduraj.me)
+[Open Raunak](https://raunak.yaduraj.me)
 
-[Source profile or repository](https://github.com/YadurajManu/raunak)
+[Raunak source code on GitHub](https://github.com/YadurajManu/raunak)
+
+Related case study — [Aarogya Setu hospital software with Prisma](/projects/aarogya-setu)
 
 [All projects](/projects) · [Contact Yaduraj Singh](/contact)

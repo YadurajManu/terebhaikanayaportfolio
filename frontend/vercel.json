@@ -95,7 +95,7 @@
       ]
     },
     {
-      "source": "/(about|contact|privacy|docs)",
+      "source": "/(about|contact|privacy|docs|projects|projects/[^/]+)",
       "headers": [
         {
           "key": "Vary",

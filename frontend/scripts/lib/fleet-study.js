@@ -75,7 +75,7 @@ function fleetStudy(project, article) {
     <a class="study-back" href="/projects">← All projects</a>
     <h1 id="fleet-title">Fleet OS</h1>
     <p class="study-lead">Deploy Linux containers on the hardware you already own.</p>
-    <p>Build on opted-in nodes, route apps from behind NAT, and see why each deployment landed where it did.</p>
+    <p>Built by <a href="/about">Yaduraj Singh</a> for ARM and x86 machines.</p>
     <div class="hero-actions">
       <a class="action action-primary" href="#demo">Watch the 2-minute demo</a>
       <a class="action" href="#placement">Explore a deployment</a>
@@ -159,6 +159,8 @@ function fleetStudy(project, article) {
   </div>
 </section>
 <article class="study-notes">
+  <h2>${e(project.caseStudy.question)}</h2>
+  <p>${e(project.caseStudy.answer)}</p>
 ${notes}
 </article>`;
 }
