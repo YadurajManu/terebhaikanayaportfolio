@@ -1,3 +1,4 @@
+import Christmas from "./Christmas";
 import { useEffect, useRef, useState } from "react";
 import { Command, Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
@@ -80,6 +81,7 @@ export default function Nav({ onOpenPalette }) {
             <Command size={11} />
             <span>K</span>
           </button>
+          <Christmas />
           <AmbientAudio />
           <ThemeToggle />
           <button

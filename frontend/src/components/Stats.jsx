@@ -1,3 +1,4 @@
+import CountUp from "./CountUp";
 import { STATS } from "../data/portfolio";
 
 export default function Stats() {
@@ -18,7 +19,7 @@ export default function Stats() {
                 className="font-display text-3xl md:text-4xl tracking-tighter font-medium text-white"
                 style={{ fontVariantNumeric: "tabular-nums" }}
               >
-                {s.value}
+                <CountUp value={s.value} />
               </span>
               <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
                 {s.label}

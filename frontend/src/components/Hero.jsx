@@ -19,9 +19,9 @@ export default function Hero({ onPlayIntro, ready = true }) {
       <div className="absolute inset-0 hero-spot pointer-events-none" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[var(--bg)] to-transparent pointer-events-none" />
 
+      <div id="winter-sky" aria-hidden="true" />
       <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-10 pt-32 pb-12">
-        <div className="grid md:grid-cols-12 gap-10 items-end">
-          <div className="md:col-span-7">
+
             {/* Status pill */}
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs text-zinc-400 mb-10">
               <span className="inline-flex items-center gap-2">
@@ -37,6 +37,8 @@ export default function Hero({ onPlayIntro, ready = true }) {
               </span>
             </div>
 
+        <div className="grid md:grid-cols-12 gap-10 items-start">
+          <div className="md:col-span-7">
             {/* Name */}
             <h1
               data-testid="hero-name"
@@ -130,6 +132,7 @@ export default function Hero({ onPlayIntro, ready = true }) {
             className="md:col-span-5 reveal"
             style={{ animationDelay: "360ms" }}
           >
+            <div id="winter-home" />
             {ready ? <LiveTerminal onTheme={toggleTheme} /> : <div className="min-h-[240px]" />}
             <p className="mt-3 font-mono text-[10px] text-zinc-600 px-1">
               // try: <span className="text-zinc-400">help</span>,{" "}
