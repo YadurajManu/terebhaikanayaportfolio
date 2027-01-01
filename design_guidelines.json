@@ -29,7 +29,7 @@
       "text_primary": "#09090B",
       "accent_terminal": "#16A34A"
     },
-    "usage": "Always reference var(--bg), var(--surface), var(--border), var(--text), var(--accent) rather than literals, so light mode follows for free. Light mode is implemented as targeted utility overrides at the bottom of index.css — a new hardcoded zinc/black utility may need an override added there."
+    "usage": "Always reference var(--bg), var(--surface), var(--border), var(--text), var(--accent) rather than literals, so light mode follows for free. Opacity on the accent uses Tailwind `accent` (`rgb(var(--accent-rgb) / <alpha-value>)`), not `var(--accent)/25`. Light mode is implemented as targeted utility overrides at the bottom of index.css — a new hardcoded zinc/black utility may need an override added there."
   },
   "typography": {
     "fonts": {
@@ -113,8 +113,8 @@
     }
   ],
   "overlays": [
-    "CommandPalette — ⌘K or `/`. Navigate, open any project, copy email/phone, open socials, toggle theme.",
-    "ProjectModal — case study: problem, approach, decisions, stack, metrics.",
+    "CommandPalette — ⌘K or `/`. Navigate, open any project, copy email/phone, open socials, toggle theme. Opening a project writes `#project/<id>` so Back closes the dialog.",
+    "ProjectModal — case study: problem, approach, decisions, stack, metrics. The open project is stored in the URL hash.",
     "CursorSpotlight — accent radial that trails the cursor, disabled on (hover: none)."
   ],
   "data": {

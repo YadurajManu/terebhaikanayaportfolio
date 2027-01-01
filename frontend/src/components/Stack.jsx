@@ -43,7 +43,7 @@ export default function Stack() {
                   <span
                     key={it}
                     data-testid={`stack-item-${slug(it)}`}
-                    className="group cursor-default px-3 py-1.5 rounded-md border border-white/[0.08] bg-white/[0.01] text-[12.5px] font-mono text-zinc-300 hover:text-white hover:border-[var(--accent)]/40 hover:bg-[var(--accent)]/[0.04] transition-colors"
+                    className="group cursor-default px-3 py-1.5 rounded-md border border-white/[0.08] bg-white/[0.01] text-[12.5px] font-mono text-zinc-300 hover:text-white hover:border-accent/40 hover:bg-accent/4 transition-colors"
                   >
                     {it}
                   </span>

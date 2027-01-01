@@ -28,7 +28,7 @@ export default function Experience() {
                 data-testid={`experience-${i}`}
                 className="relative pl-10"
               >
-                <span className="absolute left-0 top-2 inline-flex h-4 w-4 items-center justify-center rounded-full border border-[var(--accent)]/40 bg-black">
+                <span className="absolute left-0 top-2 inline-flex h-4 w-4 items-center justify-center rounded-full border border-accent/40 bg-black">
                   <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
                 </span>
 
@@ -40,7 +40,7 @@ export default function Experience() {
                     {e.period}
                   </span>
                 </div>
-                <p className="mt-1 font-mono text-sm text-[var(--accent)]/90">
+                <p className="mt-1 font-mono text-sm text-accent/90">
                   @ {e.org}
                 </p>
 

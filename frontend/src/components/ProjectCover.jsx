@@ -101,7 +101,7 @@ export default function ProjectCover({ project, className = "", compact = false 
       >
         <Matrix id={id} />
       </svg>
-      <div className="absolute inset-0 bg-gradient-to-tr from-[var(--accent)]/[0.07] via-transparent to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-tr from-accent/[0.07] via-transparent to-transparent" />
       <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/70 to-transparent" />
     </div>
   );

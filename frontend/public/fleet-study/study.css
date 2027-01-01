@@ -117,6 +117,17 @@
 .study-notes h2 { margin-top: 2.35rem; }
 .study-notes h2:first-child { margin-top: 2.8rem; }
 
+[data-theme="light"] .fleet-page {
+  --panel: #f4f4f5;
+  --edge: #d4d4d8;
+  --muted: #52525b;
+  --green: #15803d;
+}
+[data-theme="light"] .placement-form select,
+[data-theme="light"] #demo video {
+  background: #fff;
+}
+
 @media (max-width: 900px) {
   .placement-results { grid-template-columns: 1fr; }
 }

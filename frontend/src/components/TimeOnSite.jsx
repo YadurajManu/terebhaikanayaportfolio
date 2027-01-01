@@ -20,7 +20,7 @@ export default function TimeOnSite() {
       className="hidden md:inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-500 tabular-nums"
       title="time on site"
     >
-      <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]/70" />
+      <span className="inline-block h-1.5 w-1.5 rounded-full bg-accent/70" />
       {mm}:{ss}
     </span>
   );

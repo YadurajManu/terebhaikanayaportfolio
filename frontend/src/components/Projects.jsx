@@ -92,7 +92,7 @@ function ProjectCard({ p, index, onOpen, horizontal = false }) {
       <div className="relative flex items-start justify-between gap-4">
         <div className="flex items-center gap-3 min-w-0">
           <span className="font-mono text-[11px] text-zinc-600 shrink-0">{idx}</span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]/80 truncate">
+          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent/80 truncate">
             {p.tag}
           </span>
         </div>

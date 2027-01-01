@@ -14,6 +14,7 @@
     --text-2: #A1A1AA;
     --text-3: #A1A1AA;
     --accent: #4ADE80;
+    --accent-rgb: 74 222 128;
 }
 
 * {
@@ -22,6 +23,10 @@
 
 html {
     scroll-behavior: smooth;
+}
+
+section[id] {
+    scroll-margin-top: 5.5rem;
 }
 
 body {
@@ -216,7 +221,6 @@ body {
         --secondary-foreground: 0 0% 96%;
         --muted: 0 0% 12%;
         --muted-foreground: 0 0% 63%;
-        --accent: 142 71% 58%;
         --accent-foreground: 0 0% 9%;
         --destructive: 0 62.8% 30.6%;
         --destructive-foreground: 0 0% 98%;
@@ -238,6 +242,8 @@ body {
     --text-2: #52525B;
     --text-3: #52525B;
     --accent: #15803D;
+    --accent-rgb: 21 128 61;
+    --accent-foreground: 0 0% 98%;
 
     --background: 0 0% 98%;
     --foreground: 0 0% 4%;
@@ -353,9 +359,25 @@ body {
 [data-theme="light"] h1 .text-zinc-500 { color: #71717A !important; }
 
 /* Now-building gradient adjust */
-[data-theme="light"] .from-\[var\(--accent\)\]\/\[0\.04\] {
+[data-theme="light"] .from-\[var\(--accent\)\]\/\[0\.04\],
+[data-theme="light"] .from-accent\/4 {
     --tw-gradient-from: rgba(22, 163, 74, 0.08) var(--tw-gradient-from-position) !important;
     --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+/* Hardcoded dark gradient stops stay black unless rewritten for light mode. */
+[data-theme="light"] .via-\[\#0A0A0A\] {
+    --tw-gradient-via: #FFFFFF var(--tw-gradient-via-position) !important;
+    --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to) !important;
+}
+[data-theme="light"] .to-\[\#0A0A0A\] {
+    --tw-gradient-to: #FFFFFF var(--tw-gradient-to-position) !important;
+}
+[data-theme="light"] .focus-visible\:ring-offset-black:focus-visible {
+    --tw-ring-offset-color: #FAFAF9 !important;
+}
+[data-theme="light"] .focus-visible\:ring-offset-\[\#0A0A0A\]:focus-visible {
+    --tw-ring-offset-color: #FFFFFF !important;
 }
 
 /* Mac terminal-style title bar tweak */

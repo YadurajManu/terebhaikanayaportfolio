@@ -33,7 +33,7 @@ export default function NowBuilding({ onOpenProject }) {
         <Reveal delay={120}>
           <div
             data-testid="now-building-card"
-            className="press-feedback-card glow-border group mt-14 block relative overflow-hidden rounded-2xl border border-[var(--accent)]/25 bg-gradient-to-br from-[var(--accent)]/[0.04] via-[#0A0A0A] to-[#0A0A0A] p-8 md:p-12 transition-[transform,border-color,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:border-[var(--accent)]/45 hover:shadow-[0_24px_80px_rgba(74,222,128,0.08)] focus-within:border-[var(--accent)]/45"
+            className="press-feedback-card glow-border group mt-14 block relative overflow-hidden rounded-2xl border border-accent/25 bg-gradient-to-br from-accent/4 via-[#0A0A0A] to-[#0A0A0A] p-8 md:p-12 transition-[transform,border-color,box-shadow] duration-500 ease-out hover:-translate-y-1 hover:border-accent/45 hover:shadow-[0_24px_80px_rgba(74,222,128,0.08)] focus-within:border-accent/45"
           >
             {/* Primary action: covers the whole card, sits under the real links. */}
             <button
@@ -41,12 +41,12 @@ export default function NowBuilding({ onOpenProject }) {
               data-testid="now-building-open"
               onClick={open}
               aria-label={`Read the ${NOW_BUILDING.name} case study`}
-              className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
             />
 
-            <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)]/55 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-accent/55 to-transparent pointer-events-none" />
             <div className="absolute inset-y-0 right-[18%] w-[36%] bg-[radial-gradient(circle_at_center,rgba(74,222,128,0.18),transparent_68%)] blur-3xl opacity-70 transition-opacity duration-500 group-hover:opacity-95 pointer-events-none" />
-            <div className="absolute inset-y-8 left-[28%] w-px bg-gradient-to-b from-transparent via-[var(--accent)]/14 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none" />
+            <div className="absolute inset-y-8 left-[28%] w-px bg-gradient-to-b from-transparent via-accent/14 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none" />
 
             <div className="relative flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--accent)]">
               <span className="relative flex h-2 w-2">
@@ -72,7 +72,7 @@ export default function NowBuilding({ onOpenProject }) {
                   href={NOW_BUILDING.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-300 transition-all duration-300 hover:border-[var(--accent)]/30 hover:bg-[var(--accent)]/[0.08] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-300 transition-all duration-300 hover:border-accent/30 hover:bg-accent/8 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
                 >
                   {NOW_BUILDING.cta}
                   <ArrowUpRight
@@ -87,7 +87,7 @@ export default function NowBuilding({ onOpenProject }) {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={`${NOW_BUILDING.name} source on GitHub`}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-400 transition-colors hover:text-white hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-400 transition-colors hover:text-white hover:border-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
                   >
                     <Github size={14} />
                   </a>
@@ -106,7 +106,7 @@ export default function NowBuilding({ onOpenProject }) {
                   data-testid={`now-building-bullet-${i}`}
                   className="flex gap-3 items-start rounded-xl border border-white/5 bg-black/30 p-4 transition-colors duration-300 group-hover:border-white/10 group-hover:bg-black/35"
                 >
-                  <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[var(--accent)]/10 text-[var(--accent)]">
+                  <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-accent/10 text-[var(--accent)]">
                     {i === 0 ? <Sparkles size={13} /> : <Zap size={13} />}
                   </span>
                   <p className="text-sm text-zinc-300 leading-relaxed">{b}</p>

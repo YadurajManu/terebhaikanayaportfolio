@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import "./App.css";
 const ToastHost = lazy(() => import("./components/ToastHost"));
@@ -20,11 +20,22 @@ import CursorSpotlight from "./components/CursorSpotlight";
 import BootScreen, { shouldPlayIntro } from "./components/BootScreen";
 const NotFound = lazy(() => import("./pages/NotFound"));
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { NOW_BUILDING, PROJECTS } from "./data/portfolio";
+import { projectIdFromHash, scrollToSection } from "./lib/scroll";
+
+function findProject(id) {
+  if (!id) return null;
+  if (NOW_BUILDING.id === id) return NOW_BUILDING;
+  return PROJECTS.find((project) => project.id === id) || null;
+}
 
 function HomePage() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [activeProject, setActiveProject] = useState(null);
   const [booted, setBooted] = useState(() => !shouldPlayIntro());
+  const activeProjectRef = useRef(null);
+  activeProjectRef.current = activeProject;
+
   useEffect(() => {
     const onKey = (e) => {
       const tag = e.target?.tagName?.toLowerCase();
@@ -47,7 +58,7 @@ function HomePage() {
   };
 
   const transitionProject = (next) => {
-    const id = (next || activeProject)?.id;
+    const id = (next || activeProjectRef.current)?.id;
     const source = [...document.querySelectorAll('[data-project-cover]')].find(el =>
       el.dataset.projectCover === id && !el.closest('[role="dialog"]') && el.getBoundingClientRect().width > 0);
     const update = () => flushSync(() => setActiveProject(next));
@@ -57,12 +68,57 @@ function HomePage() {
       source.style.viewTransitionName = next ? '' : 'project-art';
       update();
     });
+    transition.ready?.catch(() => {});
+    transition.updateCallbackDone?.catch(() => {});
     transition.finished.catch(() => {}).finally(() => { source.style.viewTransitionName = ''; });
   };
-  const openProject = (p) => transitionProject(p);
-  const closeProject = (open) => {
-    if (!open) transitionProject(null);
+
+  const openProject = (project) => {
+    if (!project) return;
+    const nextHash = `#project/${project.id}`;
+    if (window.location.hash !== nextHash) {
+      window.history.pushState({ portfolioProject: project.id }, "", nextHash);
+    }
+    transitionProject(project);
   };
+
+  const closeProject = (open) => {
+    if (open) return;
+    if (window.history.state?.portfolioProject) {
+      window.history.back();
+      return;
+    }
+    if (projectIdFromHash()) {
+      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+    }
+    transitionProject(null);
+  };
+
+  useEffect(() => {
+    const syncFromLocation = () => {
+      const project = findProject(projectIdFromHash());
+      if (project) {
+        if (activeProjectRef.current?.id !== project.id) transitionProject(project);
+        return;
+      }
+      if (activeProjectRef.current) transitionProject(null);
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (!id || !booted) return;
+      let tries = 0;
+      const attempt = () => {
+        if (scrollToSection(id) || tries++ > 40) return;
+        window.setTimeout(attempt, 50);
+      };
+      attempt();
+    };
+    syncFromLocation();
+    window.addEventListener("hashchange", syncFromLocation);
+    window.addEventListener("popstate", syncFromLocation);
+    return () => {
+      window.removeEventListener("hashchange", syncFromLocation);
+      window.removeEventListener("popstate", syncFromLocation);
+    };
+  }, [booted]);
 
   return (
     <>

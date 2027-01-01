@@ -4,6 +4,7 @@ import { Command, Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import AmbientAudio from "./AmbientAudio";
 import TimeOnSite from "./TimeOnSite";
+import { scrollToSection } from "../lib/scroll";
 
 const LINKS = [
   { id: "experience", label: "experience" },
@@ -28,8 +29,11 @@ export default function Nav({ onOpenPalette }) {
 
   const handleClick = (id) => {
     setOpen(false);
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    const next = id === "hero" ? `${window.location.pathname}${window.location.search}` : `#${id}`;
+    if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== next && window.location.hash !== `#${id}`) {
+      window.history.pushState(null, "", next);
+    }
+    scrollToSection(id);
   };
 
   return (

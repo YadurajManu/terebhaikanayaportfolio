@@ -4,6 +4,15 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#050505" />
+<script>
+try {
+  var theme = localStorage.getItem("yr-theme");
+  if (theme === "light" || theme === "dark") {
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "light" ? "#FAFAF9" : "#050505");
+  }
+} catch (e) {}
+</script>
 <title>Bolonyay voice forms and PDF export on iOS | Yaduraj Singh</title>
 <meta name="description" content="How Bolonyay combines regional-language speech recognition, on-device PDF generation with PDFKit and advocate matching in an iOS app." />
 <link rel="canonical" href="https://yaduraj.me/projects/bolonyay" />
@@ -26,8 +35,10 @@
 @font-face{font-family:'Outfit';font-style:normal;font-weight:300 700;font-display:swap;src:url('/fonts/outfit-latin.92684e4a.woff2') format('woff2');}
 @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:300 600;font-display:swap;src:url('/fonts/jetbrains-mono-latin.1e06740a.woff2') format('woff2');}
 :root{--bg:#050505;--surface:#0A0A0A;--border:#1f1f1f;--text:#F5F5F5;--text-2:#A1A1AA;--text-3:#A1A1AA;--accent:#4ADE80}
+html[data-theme="light"]{--bg:#FAFAF9;--surface:#FFFFFF;--border:#E4E4E7;--text:#09090B;--text-2:#52525B;--text-3:#52525B;--accent:#15803D}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:'Outfit',system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+html[data-theme="light"] body{background:var(--bg);color:var(--text)}
 .wrap{max-width:760px;margin:0 auto;padding:2.5rem 1.5rem 5rem}
 nav{display:flex;flex-wrap:wrap;gap:1rem;font-family:'JetBrains Mono',monospace;font-size:.8rem;padding-bottom:2rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem}
 nav a{color:var(--text-2);text-decoration:none}
@@ -76,7 +87,7 @@ footer a{color:var(--text-3)}
 </main>
 <footer>
 // machine-readable: <a href="/llms.txt">llms.txt</a> · <a href="/openapi.json">openapi.json</a> · <a href="/md/projects/bolonyay.md">markdown</a>
-<br />&copy; 2026 Yaduraj Singh · <a href="https://yaduraj.me/">yaduraj.me</a>
+<br />&copy; 2027 Yaduraj Singh · <a href="https://yaduraj.me/">yaduraj.me</a>
 </footer>
 </div>
 </body>

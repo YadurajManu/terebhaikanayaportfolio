@@ -4,6 +4,15 @@
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#050505" />
+        <script>
+            try {
+                var theme = localStorage.getItem("yr-theme");
+                if (theme === "light" || theme === "dark") {
+                    document.documentElement.dataset.theme = theme;
+                    document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "light" ? "#FAFAF9" : "#050505");
+                }
+            } catch (e) {}
+        </script>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
         <!-- Primary meta -->

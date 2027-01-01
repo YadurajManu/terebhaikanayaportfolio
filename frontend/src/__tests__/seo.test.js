@@ -95,6 +95,20 @@ test('MuhDikhai case study includes readable signaling diagram and revision-spec
   }
 });
 
+test('lets the static server serve the Raunak project screenshot', async () => {
+  expect(fs.statSync(path.join(PUBLIC, 'projects/raunak-discover.webp')).size).toBeGreaterThan(0);
+  for (const method of ['GET', 'HEAD']) {
+    expect(await middleware({
+      url: 'https://yaduraj.me/projects/raunak-discover.webp', method, headers: {get: () => null},
+    })).toBeUndefined();
+  }
+});
+
+test('MuhDikhai case study keeps review notes out of the public copy', () => {
+  const html = read('projects/muhdikhai/index.html');
+  expect(html).not.toMatch(/Avoid describing|no claim here|I have not established|former backpressure/);
+});
+
 test('legacy indexed resume reaches the current PDF rather than the unknown-path handler', async () => {
   expect(config.redirects[0]).toEqual({source:'/Resume.pdf', destination:'https://yaduraj.me/Resume_Web.pdf', permanent:true});
   expect(fs.existsSync(path.join(PUBLIC, 'Resume_Web.pdf'))).toBe(true);

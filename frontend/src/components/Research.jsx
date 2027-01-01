@@ -39,9 +39,9 @@ export default function Research() {
         <Reveal delay={100}>
           <article
             data-testid="research-paper-card"
-            className="group relative mt-12 md:mt-14 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0A0A0A] transition-colors duration-300 hover:border-[var(--accent)]/30"
+            className="group relative mt-12 md:mt-14 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0A0A0A] transition-colors duration-300 hover:border-accent/30"
           >
-            <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)]/50 to-transparent" />
+            <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-accent/50 to-transparent" />
 
             <div className="grid md:grid-cols-12 gap-8 p-6 sm:p-8 md:gap-10 md:p-10">
               <aside className="md:col-span-3 md:border-r md:border-white/[0.06] md:pr-8">
@@ -117,14 +117,14 @@ export default function Research() {
                         href={DOI_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-3 inline-block break-all font-mono text-xs text-[var(--accent)] underline decoration-[var(--accent)]/30 underline-offset-4 transition-colors hover:decoration-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                        className="mt-3 inline-block break-all font-mono text-xs text-[var(--accent)] underline decoration-accent/30 underline-offset-4 transition-colors hover:decoration-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                       >
                         doi:10.1109/IC3ECSBHI67834.2026.11469066
                       </a>
                       <button
                         type="button"
                         onClick={copyCitation}
-                        className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/[0.1] px-3 font-mono text-xs text-zinc-300 transition-colors hover:border-[var(--accent)]/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                        className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-lg border border-white/[0.1] px-3 font-mono text-xs text-zinc-300 transition-colors hover:border-accent/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                       >
                         {copied ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
                         {copied ? "Citation copied" : "Copy citation"}

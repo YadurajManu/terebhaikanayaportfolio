@@ -62,10 +62,16 @@ export function prefersMarkdown(header) {
 const PUBLIC_FILES = new Set([
   "/robots.txt", "/sitemap.xml", "/llms.txt", "/openapi.json", "/Resume_Web.pdf",
   "/favicon.svg", "/og.png", "/asset-manifest.json", "/404.html",
+  "/projects/raunak-discover.webp",
   ...["study.css", "interactive.js", "scheduler.js", "nodes.png", "node-detail.png",
       "demo-poster.png", "walkthrough.mp4", "walkthrough.vtt"].map(file => `/fleet-study/${file}`),
   ...Object.values(SLUGS).map(slug => `/md/${slug}.md`),
 ]);
+
+function isPublicAsset(pathname) {
+  return PUBLIC_FILES.has(pathname) ||
+    /^\/projects\/[a-z0-9._-]+\.(?:webp|png|jpe?g|gif|svg|avif)$/i.test(pathname);
+}
 
 // API filters are meaningful; page query strings never select portfolio content.
 export function pageRedirect(requestUrl) {
@@ -86,7 +92,7 @@ export default async function middleware(request) {
   const redirect = pageRedirect(request.url);
   if (redirect) return new Response(null, {status:308, headers:{Location:redirect}});
   const slug = Object.hasOwn(SLUGS, pathname) ? SLUGS[pathname] : null;
-  if (!slug && !PUBLIC_FILES.has(pathname) && !pathname.startsWith("/api/") &&
+  if (!slug && !isPublicAsset(pathname) && !pathname.startsWith("/api/") &&
       !pathname.startsWith("/static/") && !pathname.startsWith("/fonts/") &&
       !["/Resume.pdf", "/cv", "/resume", "/developers", "/api-docs", "/projects/fleetos"].includes(pathname)) {
     // Explicitly preserve the status even if a hosting SPA fallback is re-enabled.

@@ -23,7 +23,7 @@ export default function ProjectModal({ project, open, onOpenChange }) {
       >
         <div className="sticky top-0 z-10 flex items-center justify-between gap-4 px-6 md:px-8 py-4 border-b border-white/[0.06] bg-[#0A0A0A]/90 backdrop-blur-md">
           <div className="flex items-center gap-3 min-w-0">
-            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]/80 shrink-0">
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent/80 shrink-0">
               {project.tag}
             </span>
             <span className="text-zinc-700 shrink-0">/</span>

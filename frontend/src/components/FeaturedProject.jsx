@@ -9,15 +9,15 @@ export default function FeaturedProject({ project, onOpen }) {
       className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-br from-white/[0.03] via-[#0A0A0A] to-[#0A0A0A] hover:border-white/20 transition-colors"
     >
       {/* corner accent */}
-      <div className="absolute -top-32 -right-32 h-72 w-72 rounded-full bg-[var(--accent)]/8 blur-3xl pointer-events-none" />
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--accent)]/40 to-transparent" />
+      <div className="absolute -top-32 -right-32 h-72 w-72 rounded-full bg-accent/8 blur-3xl pointer-events-none" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
 
       <div className="relative grid md:grid-cols-12 gap-8 p-7 md:p-10">
         {/* left */}
         <div className="md:col-span-7 flex flex-col">
           {/* Top meta — single line */}
           <div className="flex items-center justify-between gap-4">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/25 bg-[var(--accent)]/[0.06] px-2.5 py-1">
+            <div className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/6 px-2.5 py-1">
               <Sparkles size={11} className="text-[var(--accent)]" />
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">
                 {project.new ? "new · featured" : "featured"}
@@ -121,7 +121,7 @@ export default function FeaturedProject({ project, onOpen }) {
           {!project.primaryCta && (
             <div className="col-span-2 rounded-xl border border-white/[0.04] bg-black/30 p-4 font-mono text-[11px] text-zinc-500">
               <span className="text-zinc-600">$</span> curl -I {project.url?.replace(/^https?:\/\//, "")}{" "}
-              <span className="text-[var(--accent)]/80">→ 200 OK</span>
+              <span className="text-accent/80">→ 200 OK</span>
             </div>
           )}
         </div>

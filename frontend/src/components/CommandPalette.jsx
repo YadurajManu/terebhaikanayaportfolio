@@ -26,6 +26,7 @@ import {
 import { toast } from "../lib/notify";
 import { NOW_BUILDING, PROFILE, PROJECTS } from "../data/portfolio";
 import { useTheme } from "../contexts/ThemeContext";
+import { scrollToSection } from "../lib/scroll";
 
 export default function CommandPalette({ open, setOpen, onOpenProject }) {
   const { toggle } = useTheme();
@@ -33,8 +34,8 @@ export default function CommandPalette({ open, setOpen, onOpenProject }) {
   const close = () => setOpen(false);
 
   const scrollTo = (id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (window.location.hash !== `#${id}`) window.history.pushState(null, "", `#${id}`);
+    scrollToSection(id);
     close();
   };
 
