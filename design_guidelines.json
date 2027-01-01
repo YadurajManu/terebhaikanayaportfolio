@@ -77,7 +77,7 @@
     },
     {
       "name": "Hero",
-      "details": "Full-height, grid-bg + radial accent spotlight. Scrambling name in Outfit at display size, tagline, `view work` + `download resume` (/cv), socials. Right column is the interactive LiveTerminal."
+      "details": "Full-height, grid-bg + radial accent spotlight. Name in Outfit at display size, tagline, `view projects`, `download resume` and `contact me`, socials. The resume pill downloads /Resume_Web.pdf as Yaduraj_Singh_Resume.pdf. The arrow lands in its tray and a check acknowledges the request. The LiveTerminal on the right opens /cv for preview."
     },
     {
       "name": "Stats",

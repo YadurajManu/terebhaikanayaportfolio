@@ -1,12 +1,16 @@
-# Maakosh
+# Maakosh wearable sensor app for iOS
 
-By [Yaduraj Singh](/about).
+By [Yaduraj Singh](/about)
 
 Maternal & neonatal health iOS app. Wearable sensor integration (MAX30100, EMG) for real-time vitals. Role-based.
 
+## How does Maakosh collect readings?
+
+The iOS app receives readings from MAX30100 and EMG sensors over Bluetooth Low Energy. It uses different views for mothers and health workers and syncs stored records when connectivity returns.
+
 ## Problem
 
-Rural India lacks maternal-health monitoring. Built a wearable + iOS app that streams vitals to ASHA workers.
+Mothers and health workers need different views of the same readings. The app collects sensor data even when the internet connection drops.
 
 ## Engineering approach
 
@@ -25,6 +29,6 @@ Swift, Firebase, ThingSpeak
 
 ## Links
 
-[Source profile or repository](https://github.com/YadurajManu)
+Related case study — [GBU Timetable iOS app and WidgetKit widget](/projects/gbu-timetable)
 
 [All projects](/projects) · [Contact Yaduraj Singh](/contact)

@@ -6,6 +6,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/Resume.pdf",
+      "destination": "https://yaduraj.me/Resume_Web.pdf",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -17,8 +22,8 @@
       "permanent": true
     },
     {
-      "source": "/Resume.pdf",
-      "destination": "/Resume_Web.pdf",
+      "source": "/projects/fleetos",
+      "destination": "/projects/fleet-os",
       "permanent": true
     },
     {
@@ -53,6 +58,15 @@
     }
   ],
   "headers": [
+    {
+      "source": "/Resume_Web.pdf",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"Yaduraj_Singh_Resume.pdf\""
+        }
+      ]
+    },
     {
       "source": "/static/(.*)",
       "headers": [
@@ -90,7 +104,7 @@
       ]
     },
     {
-      "source": "/(about|contact|privacy|docs)",
+      "source": "/(about|contact|privacy|docs|projects|projects/[^/]+)",
       "headers": [
         {
           "key": "Vary",

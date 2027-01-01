@@ -1,6 +1,7 @@
 import { ArrowDownRight, Github, Linkedin, MapPin } from "lucide-react";
 import { PROFILE } from "../data/portfolio";
 import LiveTerminal from "./LiveTerminal";
+import ResumeDownload from "./ResumeDownload";
 
 import { useTheme } from "../contexts/ThemeContext";
 
@@ -18,9 +19,9 @@ export default function Hero({ onPlayIntro, ready = true }) {
       <div className="absolute inset-0 hero-spot pointer-events-none" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[var(--bg)] to-transparent pointer-events-none" />
 
+      <div id="winter-sky" aria-hidden="true" />
       <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-10 pt-32 pb-12">
-        <div className="grid md:grid-cols-12 gap-10 items-end">
-          <div className="md:col-span-7">
+
             {/* Status pill */}
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-xs text-zinc-400 mb-10">
               <span className="inline-flex items-center gap-2">
@@ -36,6 +37,8 @@ export default function Hero({ onPlayIntro, ready = true }) {
               </span>
             </div>
 
+        <div className="grid md:grid-cols-12 gap-10 items-start">
+          <div className="md:col-span-7">
             {/* Name */}
             <h1
               data-testid="hero-name"
@@ -67,7 +70,7 @@ export default function Hero({ onPlayIntro, ready = true }) {
               <a
                 data-testid="hero-cta-work"
                 href="#projects"
-                className="group inline-flex items-center gap-2 bg-white text-black h-11 px-5 rounded-full font-medium text-sm hover:bg-zinc-200 transition-colors"
+                className="group inline-flex items-center gap-2 bg-white text-black h-11 px-4 sm:px-5 rounded-full font-medium text-sm hover:bg-zinc-200 transition-colors"
               >
                 view projects
                 <ArrowDownRight
@@ -76,13 +79,7 @@ export default function Hero({ onPlayIntro, ready = true }) {
                 />
               </a>
 
-              <a
-                data-testid="hero-cta-resume"
-                href="/Resume_Web.pdf"
-                className="inline-flex items-center gap-2 bg-transparent text-zinc-300 border border-white/15 h-11 px-5 rounded-full font-mono text-sm hover:text-white hover:border-white/30 transition-colors"
-              >
-                download resume
-              </a>
+              <ResumeDownload />
 
               <a href={`mailto:${PROFILE.email}?subject=Software%20engineering%20opportunity`} className="inline-flex items-center h-11 px-5 rounded-full border border-white/15 text-sm text-zinc-200 hover:border-white/40">contact me</a>
 
@@ -135,6 +132,7 @@ export default function Hero({ onPlayIntro, ready = true }) {
             className="md:col-span-5 reveal"
             style={{ animationDelay: "360ms" }}
           >
+            <div id="winter-home" />
             {ready ? <LiveTerminal onTheme={toggleTheme} /> : <div className="min-h-[240px]" />}
             <p className="mt-3 font-mono text-[10px] text-zinc-600 px-1">
               // try: <span className="text-zinc-400">help</span>,{" "}

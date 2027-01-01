@@ -1,8 +1,12 @@
-# Tollgate
+# Tollgate for tracking LLM API costs by feature
 
-By [Yaduraj Singh](/about).
+By [Yaduraj Singh](/about)
 
-Cost & usage observability for LLM APIs. Reverse proxy for OpenAI, Anthropic and OpenAI-compatible providers — one base URL for per-feature cost, caching, budgets and runaway-agent alerts.
+Tollgate is a proxy for LLM APIs that attributes costs to product features and enforces spending limits.
+
+## How does Tollgate track LLM costs by feature?
+
+Route model requests through Tollgate and tag each request with the feature that triggered it. The gateway groups spend by tag, checks budgets and can reuse cached responses for exact matches.
 
 ## Problem
 
@@ -27,6 +31,8 @@ OpenAI API, Anthropic API, OpenRouter, Vercel
 
 ## Links
 
-[Project website](https://tollgate.yaduraj.me/)
+[Open Tollgate](https://tollgate.yaduraj.me/)
+
+Related case study — [Fleet OS for ARM and x86 container deployment](/projects/fleet-os)
 
 [All projects](/projects) · [Contact Yaduraj Singh](/contact)

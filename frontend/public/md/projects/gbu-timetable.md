@@ -1,8 +1,12 @@
-# GBU Timetable
+# GBU Timetable iOS app and WidgetKit widget
 
-By [Yaduraj Singh](/about).
+By [Yaduraj Singh](/about)
 
-Official iOS app for GBU students. Live home-screen widgets via WidgetKit. Real-time schedule updates.
+An iOS timetable for Gautam Buddha University students, with schedule updates in the app and a home-screen widget.
+
+## How does the home-screen widget show the next class?
+
+The app reads a daily schedule from a backend API. A WidgetKit timeline supplies the next class to the home screen so students can check it without opening a timetable PDF.
 
 ## Problem
 
@@ -25,6 +29,6 @@ SwiftUI, Combine, WidgetKit
 
 ## Links
 
-[Project website](https://apps.apple.com)
+Related case study — [Maakosh wearable sensor app for iOS](/projects/maakosh)
 
 [All projects](/projects) · [Contact Yaduraj Singh](/contact)

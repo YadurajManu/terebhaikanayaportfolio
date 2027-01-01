@@ -2,9 +2,10 @@ import { ArrowUpRight, BookOpen, Check, Copy, FileText } from "lucide-react";
 import { useState } from "react";
 import SectionHeader from "./SectionHeader";
 import Reveal from "./Reveal";
+import { RESEARCH } from "../data/portfolio";
 
-const PAPER_URL = "https://ieeexplore.ieee.org/document/11469066/";
-const DOI_URL = "https://doi.org/10.1109/IC3ECSBHI67834.2026.11469066";
+const PAPER_URL = RESEARCH.url;
+const DOI_URL = `https://doi.org/${RESEARCH.doi}`;
 const CITATION = "Shashwat Upadhayay, Vatsalya Bhadaurya, Yaduraj Singh, Vinayak Dwivedi, Yuvraj Singh, and Sharmishtha, \"Development of a Real-Time Multi Modal Sensor for Field Based Microplastic Detection,\" in Proceedings of the 2026 2nd International Conference on Cognitive Computing in Engineering, Communications, Sciences and Biomedical Health Informatics (IC3ECSBHI), pp. 736-741, 2026, doi: 10.1109/IC3ECSBHI67834.2026.11469066.";
 
 export default function Research() {
@@ -69,10 +70,10 @@ export default function Research() {
                   IC3ECSBHI 2026 <span className="px-1.5 text-zinc-700">/</span> environmental sensing
                 </p>
                 <h3 className="mt-4 max-w-3xl font-display text-3xl font-medium leading-[1.12] tracking-tight text-white sm:text-4xl md:text-[2.65rem]">
-                  Development of a Real-Time Multi Modal Sensor for Field Based Microplastic Detection
+                  {RESEARCH.title}
                 </h3>
                 <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-zinc-400">
-                  Co-authored research on a real-time, multimodal sensor for field-based microplastic detection, combining sensing, environmental monitoring, and applied computing.
+                  {RESEARCH.contribution}
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/[0.06] pt-5 font-mono text-[11px] text-zinc-500">

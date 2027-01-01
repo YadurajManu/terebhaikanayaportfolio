@@ -1,12 +1,16 @@
-# Bolonyay
+# Bolonyay voice forms and PDF export on iOS
 
-By [Yaduraj Singh](/about).
+By [Yaduraj Singh](/about)
 
 Multilingual legal aid iOS app — petitioners with regional advocates. Voice-assisted forms, automated PDF reports.
 
+## Which parts of the form workflow run on the phone?
+
+The app turns speech into form entries and uses PDFKit to create the document on the iPhone. PDF generation works offline. The separate advocate matching feature uses Firestore.
+
 ## Problem
 
-Legal aid in regional languages is broken. Built voice-first iOS forms that auto-generate filing-ready PDFs.
+Filling out a legal aid form can be difficult when the interface does not support the language a person speaks. The app combines dictation with PDF forms.
 
 ## Engineering approach
 
@@ -25,6 +29,6 @@ Swift, Firestore, PDFKit, STT
 
 ## Links
 
-[Source profile or repository](https://github.com/YadurajManu)
+Related case study — [GBU Timetable iOS app and WidgetKit widget](/projects/gbu-timetable)
 
 [All projects](/projects) · [Contact Yaduraj Singh](/contact)

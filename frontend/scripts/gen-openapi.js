@@ -245,6 +245,17 @@ const spec = {
           role: { type: "string" },
           location: { type: "string" },
           tagline: { type: "string" },
+          education: { type: "string" },
+          availability: { type: "string" },
+          research: {
+            type: "object",
+            properties: {
+              title: { type: "string" },
+              url: { type: "string", format: "uri" },
+              doi: { type: "string" },
+              contribution: { type: "string" },
+            },
+          },
           links: {
             type: "object",
             properties: {
@@ -303,6 +314,9 @@ const spec = {
                 type: ["object", "null"],
                 description: "Problem, approach, engineering decisions and optional detailed case-study sections.",
                 properties: {
+                  question: { type: "string" },
+                  answer: { type: "string" },
+                  related: { type: "string", description: "Related case study project id." },
                   problem: { type: "string" },
                   approach: { type: "array", items: { type: "string" } },
                   decisions: { type: "array", items: { type: "string" } },

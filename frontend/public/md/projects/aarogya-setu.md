@@ -1,12 +1,16 @@
-# Aarogya Setu
+# Aarogya Setu hospital software with Prisma
 
-By [Yaduraj Singh](/about).
+By [Yaduraj Singh](/about)
 
-Multi-tenant hospital SaaS — OPD/IPD queues, EMR, appointments, billing, pharmacy, diagnostics. 6-tier RBAC.
+A multi-tenant hospital application for appointments, patient records, billing and department queues. The demo uses the name Aarogya360.
+
+## How are hospital records separated?
+
+The application stores records for multiple hospitals in shared PostgreSQL tables. Tenant boundaries apply to rows, while roles determine which actions a user can take. Prisma handles database access and Redis holds queue state.
 
 ## Problem
 
-Hospitals in India still run on paper. Existing EMR vendors are bloated, expensive, and not multi-tenant. I wanted one platform a 50-bed clinic and a 500-bed hospital can both run.
+Hospitals need to manage appointments, queues and billing without mixing records between organizations. Staff and patients also need different permissions within each hospital.
 
 ## Engineering approach
 
@@ -28,8 +32,8 @@ Next.js 14, TypeScript, Prisma, PostgreSQL, Redis, Docker
 
 ## Links
 
-[Project website](https://arogya.yaduraj.me)
+[Open Aarogya Setu](https://arogya.yaduraj.me)
 
-[Source profile or repository](https://github.com/YadurajManu)
+Related case study — [Raunak event ticketing and QR check-in](/projects/raunak)
 
 [All projects](/projects) · [Contact Yaduraj Singh](/contact)

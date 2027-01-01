@@ -1,6 +1,8 @@
 # Contact Yaduraj Singh
 
-The fastest way to reach Yaduraj Singh is email. Every channel below is monitored by him directly — there is no agency, assistant or shared inbox in between.
+Email [yadurajsingham@gmail.com](mailto:yadurajsingham@gmail.com) about software engineering internships, junior roles or collaborations. Yaduraj Singh is based in Dehradun and Greater Noida, India.
+
+[Download Yaduraj Singh's résumé (PDF)](/Resume_Web.pdf) · [Read the engineering case studies](/projects) · [Education and research](/about)
 
 ## Direct channels
 
@@ -12,12 +14,6 @@ The fastest way to reach Yaduraj Singh is email. Every channel below is monitore
 | LinkedIn | [https://www.linkedin.com/in/yadurajenc](https://www.linkedin.com/in/yadurajenc) |
 | Portfolio | [https://yaduraj.me](https://yaduraj.me) |
 
-## Location and availability
-
-Based in Dehradun · Greater Noida, India. Open to software engineering internships and junior roles. I build full-stack applications, real-time systems and self-hosted infrastructure, with hands-on experience integrating AI into products.
-
-Third-year B.Tech in Computer Science and Engineering, specializing in AI & ML · Graduating 2028.
-
 ## What to get in touch about
 
 - Building a production web or mobile product from scratch
@@ -28,4 +24,4 @@ Third-year B.Tech in Computer Science and Engineering, specializing in AI & ML �
 
 ## For automated agents
 
-A structured version of these contact details is available as JSON at [`/api/profile`](https://yaduraj.me/api/profile) under the `links` key. Prefer that endpoint over scraping this page. Résumé: [https://yaduraj.me/Resume_Web.pdf](https://yaduraj.me/Resume_Web.pdf).
+A structured version of these contact details is available as JSON at [`/api/profile`](https://yaduraj.me/api/profile) under the `links` key. Prefer that endpoint over scraping this page.

@@ -31,6 +31,9 @@ module.exports = function handler(req, res) {
     metrics: (project.metrics || []).map((m) => ({ label: m.k, value: m.v })),
     caseStudy: project.caseStudy
       ? {
+          question: project.caseStudy.question,
+          answer: project.caseStudy.answer,
+          related: project.caseStudy.related,
           problem: project.caseStudy.problem,
           approach: project.caseStudy.approach,
           decisions: project.caseStudy.decisions,
